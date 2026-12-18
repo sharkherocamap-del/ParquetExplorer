@@ -15,8 +15,7 @@ if errorlevel 1 goto fail
 copy /y README.md "%OUT%\README.md" >nul || goto fail
 copy /y CHANGELOG.md "%OUT%\CHANGELOG.md" >nul || goto fail
 copy /y THIRD-PARTY-NOTICES.md "%OUT%\THIRD-PARTY-NOTICES.md" >nul || goto fail
-powershell -NoProfile -Command "Compress-Archive -Path 'dist\ParquetExplorer\*' -DestinationPath 'dist\ParquetExplorer-V2.2-net48-win-x64.zip' -Force" || goto fail
-echo Published: dist\ParquetExplorer-V2.2-net48-win-x64.zip
+powershell -NoProfile -Command "$ErrorActionPreference='Stop'; [xml]$p=Get-Content -Raw 'Directory.Build.props'; $v=[string]$p.Project.PropertyGroup.Version; if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid application version' }; $zip='dist\ParquetExplorer-V'+$v+'-net48-win-x64.zip'; Compress-Archive -Path 'dist\ParquetExplorer\*' -DestinationPath $zip -Force; Write-Host ('Published: '+$zip)" || goto fail
 if /i not "%~1"=="--ci" pause
 exit /b 0
 :fail

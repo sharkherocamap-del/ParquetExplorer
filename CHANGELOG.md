@@ -1,5 +1,13 @@
 # Parquet Explorer changelog
 
+## 2.3 — GitHub Updater (source candidate)
+- Check the latest published stable GitHub release on startup and every 24 hours while running. No tokens, no data files uploaded, bounded network request with timeout; offline usage remains available.
+- Bilingual independent update window (Vietnamese default, English selectable), installed/latest version, release notes, manual checks, optional automatic checks, per-release skip and 24-hour reminder. Header notification while working; non-modal prompt when active and idle.
+- Open only the official matching Windows net48 x64 ZIP in the default browser; manual extraction and launch, without auto-install or overwriting the running app. Preserve existing settings and logs.
+- Update preferences stored separately in updates.json. Numeric version and asset-selection tests added to Windows smoke tests; no live GitHub calls in CI tests.
+- Keep the working Visual Studio discovery fix from GitHub v2.2.0. Version-driven ZIP naming, tagged CI validation and draft release publishing with matching assets.
+- V2.3 Windows compilation and UI/updater acceptance testing remain pending.
+
 ## 2.2 — Integrated CSV / ZIP converter (source candidate)
 - Add dedicated Converter tab available without opening a Parquet file. CSV/ZIP multi-select, ZIP entry chooser, sequential batch, configurable output folder/name, delimiter/header, compression, auto/all-text/type overrides, full-file sampling and order preservation.
 - Share existing RAM, CPU, temp and spill configuration; serialize heavy operations per application instance. Conversion preferences are persisted separately. Stream ZIP extraction with bounded memory and check available disk space when reported by Windows.

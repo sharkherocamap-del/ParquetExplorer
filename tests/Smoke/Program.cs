@@ -1,6 +1,36 @@
 using ParquetExplorer;
 void Check(bool b,string m){if(!b)throw new Exception("FAIL: "+m);Console.WriteLine("PASS: "+m);}
 void Reject(Action a,string m){bool failed=false;try{a();}catch{failed=true;}Check(failed,m);}
+// Deterministic offline updater tests. No GitHub connection is required in CI.
+string ReleaseJson(string tag="v2.10.1",string? assetName=null,string? assetUrl=null,bool draft=false,bool prerelease=false,bool includeAsset=true){
+ string name=assetName??"ParquetExplorer-V2.10.1-net48-win-x64.zip";
+ var assets=new Newtonsoft.Json.Linq.JArray();
+ if(includeAsset)assets.Add(new Newtonsoft.Json.Linq.JObject{
+  ["name"]=name,["state"]="uploaded",["size"]=12345678L,
+  ["browser_download_url"]=assetUrl??("https://github.com/"+GitHubUpdates.Repository+"/releases/download/"+tag+"/"+name)
+ });
+ return new Newtonsoft.Json.Linq.JObject{["tag_name"]=tag,["draft"]=draft,["prerelease"]=prerelease,["body"]="Release notes",["assets"]=assets}.ToString();
+}
+var newer=GitHubUpdates.Parse(ReleaseJson())!;
+Check(newer.Version==new Version(2,10,1)&&newer.DownloadUrl!=null&&newer.AssetBytes==12345678,"updater parses stable version and matching ZIP");
+Check(newer.Version>new Version(2,9,9),"updater numeric version comparison");
+Check(GitHubUpdates.Parse(ReleaseJson(draft:true))==null&&GitHubUpdates.Parse(ReleaseJson(prerelease:true))==null,"updater ignores drafts and prereleases");
+Reject(()=>GitHubUpdates.Parse(ReleaseJson("v2.10.1-beta")),"updater rejects noncanonical stable tags");
+Reject(()=>GitHubUpdates.Parse(ReleaseJson("v2.10.1/../../evil")),"updater rejects path-like tags");
+Check(GitHubUpdates.Parse(ReleaseJson(assetUrl:"https://evil.example/installer.zip"))!.DownloadUrl==null,"updater rejects untrusted asset URL");
+Check(GitHubUpdates.Parse(ReleaseJson(assetName:"something.exe"))!.DownloadUrl==null,"updater rejects wrong package");
+Check(GitHubUpdates.Parse(ReleaseJson(includeAsset:false))!.DownloadUrl==null,"updater handles missing ZIP");
+Check(GitHubUpdates.Parse(ReleaseJson("v2.2.0","ParquetExplorer-V2.2-net48-win-x64.zip"))!.DownloadUrl!=null,"updater accepts legacy package name");
+var now=DateTimeOffset.UtcNow;var installed=new Version(2,3,0);var prefs=new UpdatePreferences();
+var savedPrefs=prefs with{Automatic=false,Vietnamese=false,SkipTag="v2.5.0",SnoozeTag="v2.6.0",SnoozeUntil=now.AddHours(24)};
+Check(Newtonsoft.Json.JsonConvert.DeserializeObject<UpdatePreferences>(Newtonsoft.Json.JsonConvert.SerializeObject(savedPrefs))==savedPrefs,"updater preferences round-trip");
+Check(GitHubUpdates.Installed.ToString(3)==typeof(GitHubUpdates).Assembly.GetName().Version!.ToString(3),"updater reads version from assembly");
+Check(prefs.ShouldNotify(newer,installed,now)&&!prefs.ShouldNotify(newer,newer.Version,now)&&!prefs.ShouldNotify(newer,new Version(3,0,0),now),"updater notifies only for newer versions");
+Check(!(prefs with{Automatic=false}).ShouldNotify(newer,installed,now),"updater opt-out");
+Check(!(prefs with{SkipTag=newer.Tag}).ShouldNotify(newer,installed,now),"updater skip preference");
+Check(!(prefs with{SnoozeTag=newer.Tag,SnoozeUntil=now.AddHours(24)}).ShouldNotify(newer,installed,now),"updater snooze preference");
+Check((prefs with{SnoozeTag=newer.Tag,SnoozeUntil=now.AddHours(-1)}).ShouldNotify(newer,installed,now),"updater snooze expired");
+Check((prefs with{SkipTag="v2.4.0",SnoozeTag="v2.4.0",SnoozeUntil=now.AddHours(24)}).ShouldNotify(newer,installed,now),"updater new version overrides old skip/snooze");
 var guide=Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Guide.json")));foreach(var variant in ((Newtonsoft.Json.Linq.JObject)guide["Variants"]!).Properties()){var topics=(Newtonsoft.Json.Linq.JArray)variant.Value;Check(topics.Count==58&&topics.Count(t=>t["Code"]?.Type==Newtonsoft.Json.Linq.JTokenType.String)==48,"guide variant "+variant.Name);}
 Check(Sql.Trim("SELECT ';'; -- test") == "SELECT ';'","trim SQL");Reject(()=>Sql.Trim("SELECT 1; DROP TABLE data"),"multiple statements rejected");
 Check(Sql.Build(["item"],[new("item","Contains","O'Neil")],"AND","",[],null,false).Contains("O''Neil"),"escape filter");

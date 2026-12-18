@@ -7,7 +7,7 @@
 static constexpr DWORD MinFrameworkRelease=528040;
 static const wchar_t* FrameworkUrl=L"https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48";
 static const wchar_t* VcUrl=L"https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist";
-static const wchar_t* Title=L"Parquet Explorer 2.2";
+static const wchar_t* Title=L"Parquet Explorer";
 static bool FrameworkReady(){
  DWORD release=0,size=sizeof(release);
  LSTATUS status=RegGetValueW(HKEY_LOCAL_MACHINE,L"SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full",L"Release",RRF_RT_REG_DWORD|RRF_SUBKEY_WOW6464KEY,nullptr,&release,&size);
