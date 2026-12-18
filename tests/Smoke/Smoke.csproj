@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Compile Include="../../src/ParquetExplorer/Query.cs" Link="Query.cs"/>
+    <Compile Include="../../src/ParquetExplorer/Engine.cs" Link="Engine.cs"/>
+    <Compile Include="../../src/ParquetExplorer/Converter.cs" Link="Converter.cs"/>
+    <Compile Include="../../src/ParquetExplorer/Compat.cs" Link="Compat.cs"/>
+    <Content Include="../../src/ParquetExplorer/Guide.json" Link="Guide.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+</Project>

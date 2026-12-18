@@ -1,0 +1,2147 @@
+{
+  "Categories": [
+    {
+      "Key": "all",
+      "En": "All topics",
+      "Vi": "Tất cả chủ đề"
+    },
+    {
+      "Key": "start",
+      "En": "Getting started",
+      "Vi": "Bắt đầu"
+    },
+    {
+      "Key": "filter",
+      "En": "Filtering & text",
+      "Vi": "Lọc và văn bản"
+    },
+    {
+      "Key": "analysis",
+      "En": "Aggregation & statistics",
+      "Vi": "Tổng hợp và thống kê"
+    },
+    {
+      "Key": "quality",
+      "En": "Data quality",
+      "Vi": "Chất lượng dữ liệu"
+    },
+    {
+      "Key": "date",
+      "En": "Dates & periods",
+      "Vi": "Ngày và thời gian"
+    },
+    {
+      "Key": "business",
+      "En": "Item & demand analysis",
+      "Vi": "Phân tích mã hàng và nhu cầu"
+    },
+    {
+      "Key": "advanced",
+      "En": "Advanced SQL",
+      "Vi": "SQL nâng cao"
+    },
+    {
+      "Key": "convert",
+      "En": "CSV / ZIP converter",
+      "Vi": "Chuyển đổi CSV / ZIP"
+    }
+  ],
+  "Variants": {
+    "00": [
+      {
+        "Key": "start",
+        "En": "Getting started",
+        "Vi": "Bắt đầu",
+        "BodyEn": "1. Click Open Parquet and choose a .parquet file.\n2. Wait for the initial preview. The header shows the total rows, columns and file size.\n3. Use Explorer for visual filters or SQL editor for custom analysis.\n4. Preview / F5 runs the active tab.\n\nOnly a limited page is displayed; the entire file is not loaded into the table. This guide can stay open while you work.",
+        "BodyVi": "1. Bấm Open Parquet và chọn tệp .parquet.\n2. Chờ xem trước dữ liệu. Phần đầu cửa sổ hiển thị tổng số dòng, số cột và dung lượng tệp.\n3. Dùng Explorer để lọc trực quan hoặc SQL editor để phân tích bằng SQL.\n4. Bấm Preview / F5 để chạy tab đang chọn.\n\nBảng chỉ hiển thị một trang kết quả, không tải toàn bộ dữ liệu vào giao diện. Bạn có thể giữ cửa sổ hướng dẫn mở khi làm việc.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "explorer",
+        "En": "Visual filters & search",
+        "Vi": "Lọc và tìm kiếm",
+        "BodyEn": "In Explorer, select output columns with Ctrl/Shift or All / None / Invert. Select a filter column, operator and value, then click Add. Add more conditions and choose AND (all) or OR (any). Update edits the selected filter; Remove and Clear filters delete conditions. Search is case-insensitive text matching; choose a specific column or All selected columns. Choose Sort and direction, then Preview. Click Count matching for the exact filtered row count. Filters may use columns excluded from output.",
+        "BodyVi": "Trong Explorer, chọn cột bằng Ctrl/Shift hoặc All / None / Invert. Chọn cột lọc, toán tử và giá trị, sau đó bấm Add. Thêm điều kiện và chọn AND (tất cả) hoặc OR (ít nhất một). Update sửa điều kiện đang chọn; Remove và Clear filters xóa điều kiện. Search tìm văn bản không phân biệt hoa thường; chọn một cột hoặc All selected columns. Chọn Sort và chiều sắp xếp rồi bấm Preview. Count matching đếm chính xác số dòng sau lọc. Có thể lọc theo cột không được chọn hiển thị.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "run",
+        "En": "Run SQL / F5",
+        "Vi": "Chạy SQL / F5",
+        "BodyEn": "1. Open a Parquet file.\n2. Click SQL editor in the main window.\n3. Copy SQL below, select the old query (Ctrl+A) inside the editor and paste (Ctrl+V).\n4. Click Preview / F5 in the main window.\n5. Read the result table below the editor.\n\nUse one SELECT or WITH query at a time. The current file is called data. Use double quotes around column names, single quotes around text. Use Explorer SQL converts visual filters into SQL. A preview page limit does not change the query itself.",
+        "BodyVi": "1. Mở tệp Parquet.\n2. Chọn SQL editor trong cửa sổ chính.\n3. Bấm Sao chép SQL bên dưới, chọn câu lệnh cũ (Ctrl+A) trong trình soạn thảo và dán (Ctrl+V).\n4. Bấm Preview / F5 trong cửa sổ chính.\n5. Xem bảng kết quả bên dưới.\n\nMỗi lần chỉ chạy một câu SELECT hoặc WITH. Tệp hiện tại có tên bảng data. Dùng dấu nháy kép cho tên cột và nháy đơn cho văn bản. Use Explorer SQL chuyển bộ lọc thành SQL. Giới hạn trang xem trước không thay đổi câu lệnh SQL.",
+        "Code": "SELECT *\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "schema",
+        "En": "Inspect column names",
+        "Vi": "Kiểm tra tên cột",
+        "BodyEn": "This query displays column names and data types as rows. Use the exact names in double quotes in later examples. This reads the view metadata, not the source records.",
+        "BodyVi": "Câu lệnh hiển thị tên và kiểu dữ liệu của các cột theo từng dòng. Dùng đúng tên cột trong dấu nháy kép ở các ví dụ sau. Câu lệnh đọc thông tin cấu trúc của view, không đọc bản ghi nguồn.",
+        "Code": "SELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_schema = 'main' AND table_name = 'data'\nORDER BY ordinal_position;",
+        "Category": "start"
+      },
+      {
+        "Key": "columns",
+        "En": "Select columns",
+        "Vi": "Chọn cột",
+        "BodyEn": "Return only the selected columns. To exclude a column instead, use SELECT * EXCLUDE (\"column name\") FROM data. A narrower result can reduce reads and export size.",
+        "BodyVi": "Chỉ trả về các cột được chọn. Để loại một cột, dùng SELECT * EXCLUDE (\"tên cột\") FROM data. Giảm số cột có thể giảm lượng dữ liệu đọc và dung lượng xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\"\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "where",
+        "En": "Filter with WHERE",
+        "Vi": "Lọc bằng WHERE",
+        "BodyEn": "Replace 195294 with the value you want. CAST makes this example work for text or numeric item identifiers. Use AND / OR to combine conditions. For numeric comparisons, use the column’s numeric type directly when appropriate.",
+        "BodyVi": "Thay 195294 bằng giá trị muốn tìm. CAST giúp ví dụ hoạt động với mã dạng số hoặc văn bản. Dùng AND / OR để kết hợp điều kiện. Với so sánh số, nên dùng trực tiếp kiểu số của cột nếu phù hợp.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294';",
+        "Category": "filter"
+      },
+      {
+        "Key": "search",
+        "En": "Search text",
+        "Vi": "Tìm kiếm văn bản",
+        "BodyEn": "Replace 195 with the text to find. ILIKE ignores letter case; % matches any number of characters and _ matches one character. For a literal substring use contains(lower(CAST(column AS VARCHAR)), lower('text')).",
+        "BodyVi": "Thay 195 bằng nội dung cần tìm. ILIKE không phân biệt hoa thường; % đại diện cho chuỗi ký tự bất kỳ và _ đại diện cho một ký tự. Nếu muốn tìm chuỗi nguyên văn, dùng contains(lower(CAST(cột AS VARCHAR)), lower('text')).",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) ILIKE '%195%';",
+        "Category": "filter"
+      },
+      {
+        "Key": "sort",
+        "En": "Sort & top rows",
+        "Vi": "Sắp xếp và giới hạn",
+        "BodyEn": "DESC sorts descending; ASC sorts ascending. LIMIT 10 restricts the actual query result to 10 rows, including exports. Delete LIMIT to export all matching rows. Without ORDER BY, row order is not guaranteed.",
+        "BodyVi": "DESC sắp xếp giảm dần; ASC sắp xếp tăng dần. LIMIT 10 giới hạn kết quả thực sự còn 10 dòng, kể cả khi xuất. Xóa LIMIT để xuất tất cả dòng phù hợp. Không có ORDER BY thì thứ tự dòng không được đảm bảo.",
+        "Code": "SELECT *\nFROM data\nORDER BY \"from.[Item].[Item]\" DESC NULLS LAST\nLIMIT 10;",
+        "Category": "filter"
+      },
+      {
+        "Key": "count",
+        "En": "Count all rows",
+        "Vi": "Đếm tổng số dòng",
+        "BodyEn": "COUNT(*) counts records, including records with NULL values. Click Preview to see one row containing the total. Count matching on this aggregate query would count its result rows (one), not the original records.",
+        "BodyVi": "COUNT(*) đếm số dòng, kể cả dòng có giá trị NULL. Bấm Preview để xem một dòng chứa tổng số bản ghi. Count matching đối với câu tổng hợp này sẽ đếm số dòng kết quả (một), không phải số bản ghi nguồn.",
+        "Code": "SELECT COUNT(*) AS Total_Rows\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group",
+        "En": "Group & count items",
+        "Vi": "Nhóm và đếm theo mã",
+        "BodyEn": "Count records per item and sort by the most frequent items. COUNT(*) counts records, not product units. To calculate physical quantity use SUM on the actual numeric quantity column. Remove ORDER BY if sorting is unnecessary.",
+        "BodyVi": "Đếm số bản ghi theo từng mã và sắp xếp từ mã xuất hiện nhiều nhất. COUNT(*) đếm bản ghi, không phải số lượng hàng hóa. Để tính số lượng thực tế, dùng SUM trên cột số lượng kiểu số. Bỏ ORDER BY nếu không cần sắp xếp.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group2",
+        "En": "Group by multiple columns",
+        "Vi": "Nhóm theo nhiều cột",
+        "BodyEn": "Count records for each combination of item and location (or the selected example columns). Every non-aggregated selected column must appear in GROUP BY.",
+        "BodyVi": "Đếm bản ghi theo từng tổ hợp mã và địa điểm (hoặc các cột ví dụ được chọn). Mọi cột SELECT không dùng hàm tổng hợp phải xuất hiện trong GROUP BY.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "distinct",
+        "En": "Unique values",
+        "Vi": "Giá trị duy nhất",
+        "BodyEn": "DISTINCT lists unique values (including one NULL if present). To count unique non-NULL values, use COUNT(DISTINCT column) instead.",
+        "BodyVi": "DISTINCT liệt kê các giá trị duy nhất (gồm một NULL nếu có). Để đếm số giá trị duy nhất không NULL, dùng COUNT(DISTINCT cột).",
+        "Code": "SELECT DISTINCT \"from.[Item].[Item]\"\nFROM data\nORDER BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "unique_count",
+        "En": "Count unique values",
+        "Vi": "Đếm giá trị duy nhất",
+        "BodyEn": "COUNT(DISTINCT ...) counts unique non-NULL values. This may require more RAM or temporary storage than COUNT(*).",
+        "BodyVi": "COUNT(DISTINCT ...) đếm các giá trị khác nhau không NULL. Có thể cần nhiều RAM hoặc dung lượng tạm hơn COUNT(*).",
+        "Code": "SELECT COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing",
+        "En": "Missing values",
+        "Vi": "Giá trị thiếu (NULL)",
+        "BodyEn": "IS NULL finds missing values. Use IS NOT NULL for available values. Empty strings and zero are not NULL.",
+        "BodyVi": "IS NULL tìm giá trị thiếu. Dùng IS NOT NULL để tìm giá trị có dữ liệu. Chuỗi rỗng và số 0 không phải NULL.",
+        "Code": "SELECT COUNT(*) AS Missing_Rows\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "stats",
+        "En": "Sum, average, min & max",
+        "Vi": "Tổng, trung bình, min/max",
+        "BodyEn": "No numeric column was detected; TRY_CAST is only a syntax example and may yield NULL or meaningless statistics on identifiers. Choose the actual measurement or quantity column before interpreting results. SUM, AVG, MIN and MAX ignore NULLs.",
+        "BodyVi": "Không phát hiện cột số; TRY_CAST chỉ minh họa cú pháp và có thể trả về NULL hoặc thống kê vô nghĩa với mã định danh. Chọn đúng cột đo lường hoặc số lượng trước khi diễn giải. SUM, AVG, MIN và MAX bỏ qua NULL.",
+        "Code": "SELECT SUM(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Total,\n       AVG(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Average,\n       MIN(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Minimum,\n       MAX(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Maximum\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "export",
+        "En": "Export SQL results",
+        "Vi": "Xuất kết quả SQL",
+        "BodyEn": "1. Run the desired query with Preview / F5 and inspect the output.\n2. Keep SQL editor selected (or Explorer if using filters).\n3. Do not change the query or filters unless you want a different export.\n4. Click Export CSV or Export Parquet in the main window.\n5. Choose a destination and confirm.\n6. Wait for Export complete; open the output folder if desired.\n\nExport reruns the current query and writes ALL its result rows, not just the preview. An explicit LIMIT still applies. CSV is useful for small Excel results (Excel worksheets support 1,048,576 rows including headers); Parquet is preferable for large typed data. Copy rows only copies displayed values. Choose a different path from your original file.",
+        "BodyVi": "1. Chạy câu lệnh bằng Preview / F5 và kiểm tra kết quả.\n2. Giữ tab SQL editor đang chọn (hoặc Explorer nếu dùng bộ lọc).\n3. Không sửa SQL/bộ lọc nếu muốn xuất đúng kết quả đó.\n4. Bấm Export CSV hoặc Export Parquet ở cửa sổ chính.\n5. Chọn nơi lưu và xác nhận.\n6. Chờ Export complete; có thể mở thư mục kết quả.\n\nXuất dữ liệu sẽ chạy lại câu lệnh hiện tại và ghi TẤT CẢ dòng kết quả, không chỉ trang xem trước. LIMIT trong SQL vẫn có hiệu lực. CSV phù hợp với kết quả nhỏ để mở Excel (tối đa 1.048.576 dòng mỗi trang tính, gồm tiêu đề); Parquet phù hợp cho dữ liệu lớn và giữ kiểu dữ liệu. Copy rows chỉ sao chép giá trị đang hiển thị. Chọn đường dẫn khác tệp nguồn.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "performance",
+        "En": "Large files & cancellation",
+        "Vi": "Tệp lớn và hủy truy vấn",
+        "BodyEn": "Settings controls DuckDB RAM target, worker threads, spill limit and temporary folder. Start with 2 GB RAM, 2–4 threads and a local SSD with adequate free space. The memory target is not a hard process limit. Page size controls displayed rows only. Exact counts, GROUP BY, sorting and exports may scan many records. Cancel interrupts an active operation; wait for cleanup before starting another. The progress bar may show an estimate or an indeterminate animation. For reproducible pagination, use ORDER BY with a unique tie-breaker where possible.",
+        "BodyVi": "Settings chỉnh mục tiêu RAM DuckDB, số luồng, giới hạn dung lượng tạm và thư mục tạm. Bắt đầu với RAM 2 GB, 2–4 luồng và SSD nội bộ còn đủ chỗ. Mục tiêu RAM không phải giới hạn cứng của tiến trình. Page size chỉ giới hạn số dòng hiển thị. Đếm chính xác, GROUP BY, sắp xếp và xuất có thể quét nhiều bản ghi. Cancel ngắt thao tác; chờ dọn dẹp trước khi chạy tiếp. Thanh tiến độ có thể hiển thị ước tính hoặc hoạt ảnh không xác định. Để phân trang ổn định, dùng ORDER BY kèm cột phân biệt duy nhất nếu có.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "errors",
+        "En": "Troubleshooting",
+        "Vi": "Xử lý lỗi",
+        "BodyEn": "Binder / column not found: verify exact column names and use double quotes. Conversion error: check column type and value, or use TRY_CAST to return NULL for invalid conversions. Out of memory: select fewer columns, reduce threads or use a suitable RAM target and spill disk. If the result table still shows old columns, click Preview / F5 in SQL editor and wait for completion. On error or cancellation, the old preview may remain; check the status before exporting.",
+        "BodyVi": "Binder / column not found: kiểm tra đúng tên cột và dùng dấu nháy kép. Conversion error: kiểm tra kiểu cột và giá trị hoặc dùng TRY_CAST để trả NULL nếu không chuyển đổi được. Out of memory: giảm số cột, giảm số luồng hoặc chỉnh RAM và ổ đĩa tạm phù hợp. Nếu bảng còn hiển thị cột cũ, bấm Preview / F5 trong SQL editor và chờ hoàn tất. Khi lỗi hoặc hủy, bảng xem trước cũ có thể còn hiển thị; kiểm tra trạng thái trước khi xuất.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "exclude",
+        "En": "Exclude a column",
+        "Vi": "Loại bỏ cột",
+        "BodyEn": "Exclude one column without listing the others. Requires at least two source columns; for a one-column file the example keeps that column.",
+        "BodyVi": "Loại một cột mà không cần liệt kê các cột còn lại. Cần ít nhất hai cột nguồn; nếu chỉ có một cột, ví dụ giữ nguyên cột đó.",
+        "Code": "SELECT * EXCLUDE (\"from.[Item].[Item]\")\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "and_or",
+        "En": "Combine AND / OR",
+        "Vi": "Kết hợp AND / OR",
+        "BodyEn": "Parentheses control which conditions are combined. Replace both item codes and location 001.",
+        "BodyVi": "Dấu ngoặc xác định nhóm điều kiện. Thay hai mã hàng và địa điểm 001 theo nhu cầu.",
+        "Code": "SELECT *\nFROM data\nWHERE (CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294'\n    OR CAST(\"from.[Item].[Item]\" AS VARCHAR) = '199570')\n  AND CAST(\"from.[Location].[Location]\" AS VARCHAR) = '001';",
+        "Category": "filter"
+      },
+      {
+        "Key": "in_list",
+        "En": "Filter a list of values",
+        "Vi": "Lọc danh sách giá trị",
+        "BodyEn": "IN is shorthand for multiple OR equality tests. Edit the quoted item codes.",
+        "BodyVi": "IN thay cho nhiều điều kiện OR bằng nhau. Sửa các mã trong dấu nháy đơn.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) IN ('195294', '199570', '409248');",
+        "Category": "filter"
+      },
+      {
+        "Key": "not_in",
+        "En": "Exclude a list",
+        "Vi": "Loại danh sách giá trị",
+        "BodyEn": "NOT IN excludes the listed codes. Add OR column IS NULL if missing codes should remain.",
+        "BodyVi": "NOT IN loại các mã trong danh sách. Thêm OR cột IS NULL nếu muốn giữ mã thiếu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) NOT IN ('195294', '199570')\n   OR \"from.[Item].[Item]\" IS NULL;",
+        "Category": "filter"
+      },
+      {
+        "Key": "numeric_range",
+        "En": "Numeric range / BETWEEN",
+        "Vi": "Khoảng giá trị số",
+        "BodyEn": "BETWEEN includes both endpoints. No numeric field detected: this uses TRY_CAST on the example field. Replace it with a real measurement or quantity before interpreting the result. ",
+        "BodyVi": "BETWEEN bao gồm cả hai đầu mút. Không tìm thấy cột số: ví dụ dùng TRY_CAST trên cột mẫu. Hãy thay bằng cột số đo hoặc số lượng thực trước khi diễn giải. ",
+        "Code": "SELECT *\nFROM data\nWHERE TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE) BETWEEN 10 AND 100;",
+        "Category": "filter"
+      },
+      {
+        "Key": "prefix",
+        "En": "Starts / ends with",
+        "Vi": "Bắt đầu / kết thúc bằng",
+        "BodyEn": "Use LIKE with % for a prefix or suffix. Change the sample values.",
+        "BodyVi": "Dùng LIKE với % để tìm tiền tố hoặc hậu tố. Thay giá trị mẫu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '195%'\n   OR CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '%248';",
+        "Category": "filter"
+      },
+      {
+        "Key": "literal_search",
+        "En": "Literal substring search",
+        "Vi": "Tìm chuỗi nguyên văn",
+        "BodyEn": "contains treats % and _ as ordinary characters; lower makes matching case-insensitive.",
+        "BodyVi": "contains coi % và _ là ký tự thông thường; lower giúp tìm không phân biệt hoa thường.",
+        "Code": "SELECT *\nFROM data\nWHERE contains(lower(CAST(\"from.[Item].[Item]\" AS VARCHAR)), lower('195'));",
+        "Category": "filter"
+      },
+      {
+        "Key": "regex",
+        "En": "Pattern matching / regex",
+        "Vi": "Tìm theo mẫu regex",
+        "BodyEn": "Find codes consisting of exactly six digits; ^ and $ mark the string boundaries.",
+        "BodyVi": "Tìm mã gồm đúng sáu chữ số; ^ và $ đánh dấu đầu và cuối chuỗi.",
+        "Code": "SELECT *\nFROM data\nWHERE regexp_matches(CAST(\"from.[Item].[Item]\" AS VARCHAR), '^[0-9]{6}$');",
+        "Category": "filter"
+      },
+      {
+        "Key": "clean_text",
+        "En": "Normalize text",
+        "Vi": "Chuẩn hóa văn bản",
+        "BodyEn": "Trim spaces and convert to uppercase in a new output column. The source is unchanged.",
+        "BodyVi": "Bỏ khoảng trắng đầu/cuối và đổi thành chữ hoa trong cột kết quả mới. Không sửa tệp nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS Original_Value,\n       upper(trim(CAST(\"from.[Item].[Item]\" AS VARCHAR))) AS Clean_Value\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "having",
+        "En": "Filter grouped results / HAVING",
+        "Vi": "Lọc kết quả nhóm / HAVING",
+        "BodyEn": "Find codes occurring at least 100 times. WHERE filters source rows; HAVING filters aggregate groups.",
+        "BodyVi": "Tìm mã xuất hiện ít nhất 100 lần. WHERE lọc dòng nguồn; HAVING lọc nhóm đã tổng hợp.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nHAVING COUNT(*) >= 100\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "percent",
+        "En": "Share of all records (%)",
+        "Vi": "Tỷ trọng bản ghi (%)",
+        "BodyEn": "Calculate each item’s percentage of all records, including the NULL group if present.",
+        "BodyVi": "Tính tỷ lệ bản ghi của từng mã trên toàn bộ dữ liệu, gồm nhóm NULL nếu có.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count,\n       ROUND(100.0 * COUNT(*) / NULLIF(SUM(COUNT(*)) OVER (), 0), 2) AS Share_Pct\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "conditional",
+        "En": "Conditional counts",
+        "Vi": "Đếm theo điều kiện",
+        "BodyEn": "Count all rows, selected codes and other non-NULL codes. NULL codes are not included in Other_Count.",
+        "BodyVi": "Đếm tổng số dòng, mã được chọn và các mã khác không NULL. Other_Count không bao gồm NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294') AS Selected_Count,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) <> '195294') AS Other_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "stats_group",
+        "En": "Statistics by group",
+        "Vi": "Thống kê theo nhóm",
+        "BodyEn": "No numeric field detected: this uses TRY_CAST on the example field. Replace it with a real measurement or quantity before interpreting the result. COUNT(value) counts valid non-NULL numeric values; STDDEV_SAMP needs at least two values.",
+        "BodyVi": "Không tìm thấy cột số: ví dụ dùng TRY_CAST trên cột mẫu. Hãy thay bằng cột số đo hoặc số lượng thực trước khi diễn giải. COUNT(value) đếm giá trị số không NULL; STDDEV_SAMP cần ít nhất hai giá trị.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Valid_Count,\n       SUM(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Total_Value, AVG(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Mean_Value,\n       STDDEV_SAMP(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Std_Dev\nFROM data\nGROUP BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "quantiles",
+        "En": "Median and percentiles",
+        "Vi": "Trung vị và phân vị",
+        "BodyEn": "No numeric field detected: this uses TRY_CAST on the example field. Replace it with a real measurement or quantity before interpreting the result. Exact percentiles can be expensive for very large data.",
+        "BodyVi": "Không tìm thấy cột số: ví dụ dùng TRY_CAST trên cột mẫu. Hãy thay bằng cột số đo hoặc số lượng thực trước khi diễn giải. Phân vị chính xác có thể tốn tài nguyên với dữ liệu rất lớn.",
+        "Code": "SELECT median(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Median_Value,\n       quantile_cont(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE), 0.95) AS P95\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing_summary",
+        "En": "Missing-value summary",
+        "Vi": "Thống kê dữ liệu thiếu",
+        "BodyEn": "Compare total rows and non-NULL values. Empty strings are not NULL.",
+        "BodyVi": "So sánh tổng dòng và số giá trị không NULL. Chuỗi rỗng khác NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(\"from.[Item].[Item]\") AS Non_Null,\n       COUNT(*) - COUNT(\"from.[Item].[Item]\") AS Missing_Count\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "blank_values",
+        "En": "Find NULL or blank text",
+        "Vi": "Tìm NULL hoặc chuỗi rỗng",
+        "BodyEn": "Find NULL, empty strings and values made only of spaces.",
+        "BodyVi": "Tìm NULL, chuỗi rỗng hoặc giá trị chỉ gồm khoảng trắng.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL OR trim(CAST(\"from.[Item].[Item]\" AS VARCHAR)) = '';",
+        "Category": "quality"
+      },
+      {
+        "Key": "invalid_numbers",
+        "En": "Find invalid numeric values",
+        "Vi": "Tìm giá trị số không hợp lệ",
+        "BodyEn": "TRY_CAST returns NULL if conversion fails. This finds non-NULL values that cannot become numbers. Only useful for a field expected to contain numbers.",
+        "BodyVi": "TRY_CAST trả NULL khi không chuyển được kiểu. Tìm giá trị không NULL nhưng không chuyển thành số được. Chỉ dùng cho cột dự kiến chứa số.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NOT NULL\n  AND TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE) IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "duplicate_keys",
+        "En": "Repeated item/location keys",
+        "Vi": "Tìm tổ hợp mã/địa điểm lặp",
+        "BodyEn": "Repeated keys do not prove duplicate records; there may be legitimate multiple transactions.",
+        "BodyVi": "Tổ hợp lặp không chứng minh bản ghi trùng; có thể là nhiều giao dịch hợp lệ.",
+        "Code": "SELECT \"from.[Item].[Item]\", \"from.[Location].[Location]\", COUNT(*) AS Occurrences\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nHAVING COUNT(*) > 1\nORDER BY Occurrences DESC;",
+        "Category": "quality"
+      },
+      {
+        "Key": "distinct_rows",
+        "En": "Remove exact duplicate rows",
+        "Vi": "Loại dòng trùng hoàn toàn",
+        "BodyEn": "DISTINCT removes identical output rows. It can be expensive; verify that repeated records are not meaningful before exporting.",
+        "BodyVi": "DISTINCT loại các dòng kết quả giống hệt nhau. Có thể tốn tài nguyên; kiểm tra bản ghi lặp không mang ý nghĩa nghiệp vụ trước khi xuất.",
+        "Code": "SELECT DISTINCT *\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "date_parse",
+        "En": "Convert text into dates",
+        "Vi": "Chuyển văn bản thành ngày",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. The format %d-%b-%y handles 15-Feb-27. Change the format if necessary.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Định dạng %d-%b-%y đọc 15-Feb-27. Thay định dạng nếu cần.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS Parsed_Date\nFROM data\nLIMIT 100;",
+        "Category": "date"
+      },
+      {
+        "Key": "date_range",
+        "En": "Filter a date range",
+        "Vi": "Lọc khoảng thời gian",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. The end boundary is exclusive: this example covers February 2027.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Mốc kết thúc không bao gồm: ví dụ lọc tháng 2/2027.",
+        "Code": "WITH parsed AS (\n    SELECT *, CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS guide_date FROM data\n)\nSELECT * EXCLUDE (guide_date) FROM parsed\nWHERE guide_date >= DATE '2027-02-01'\n  AND guide_date < DATE '2027-03-01';",
+        "Category": "date"
+      },
+      {
+        "Key": "by_month",
+        "En": "Monthly record counts",
+        "Vi": "Đếm bản ghi theo tháng",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS guide_date FROM data\n)\nSELECT date_trunc('month', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "by_week",
+        "En": "Weekly record counts",
+        "Vi": "Đếm bản ghi theo tuần",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS guide_date FROM data\n)\nSELECT date_trunc('week', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "item_locations",
+        "En": "Distinct locations per item",
+        "Vi": "Số địa điểm khác nhau theo mã",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. COUNT(DISTINCT) excludes NULL locations.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. COUNT(DISTINCT) không đếm địa điểm NULL.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(DISTINCT \"from.[Location].[Location]\") AS Location_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Location_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "demand_counts",
+        "En": "Count by demand type",
+        "Vi": "Đếm theo loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Counts records, not demand units.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm bản ghi, không phải số lượng nhu cầu.",
+        "Code": "SELECT \"to.[Demand Type].[Demand Type]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"to.[Demand Type].[Demand Type]\"\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_flow",
+        "En": "From item → to item",
+        "Vi": "Luồng mã nguồn → mã đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Group by the source/destination pair. This is a frequency summary, not a quantity flow.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Nhóm theo cặp mã nguồn/đích. Đây là tần suất bản ghi, không phải lượng hàng.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS From_Item, \"to.[Item].[Item]\" AS To_Item,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "location_flow",
+        "En": "From location → to location",
+        "Vi": "Luồng địa điểm nguồn → đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count source-to-destination location pairs.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm theo từng cặp địa điểm nguồn và đích.",
+        "Code": "SELECT \"from.[Location].[Location]\" AS From_Location, \"to.[Location].[Location]\" AS To_Location,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_demand",
+        "En": "Item and demand type",
+        "Vi": "Mã hàng và loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count forecast and order records separately. Edit the demand labels to match your data.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm riêng bản ghi dự báo và đơn hàng. Sửa nhãn nhu cầu đúng với dữ liệu.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_FCST') AS Forecast_Records,\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_ORDER') AS Order_Records\nFROM data GROUP BY \"from.[Item].[Item]\";",
+        "Category": "business"
+      },
+      {
+        "Key": "item_top",
+        "En": "Top 10 items by record count",
+        "Vi": "10 mã có nhiều bản ghi nhất",
+        "BodyEn": "Returns only 10 groups. LIMIT applies to export too.",
+        "BodyVi": "Chỉ trả 10 nhóm. LIMIT cũng áp dụng khi xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC, \"from.[Item].[Item]\"\nLIMIT 10;",
+        "Category": "business"
+      },
+      {
+        "Key": "case_when",
+        "En": "Create categories / CASE WHEN",
+        "Vi": "Tạo nhóm bằng CASE WHEN",
+        "BodyEn": "Create a derived label; the original data is not modified.",
+        "BodyVi": "Tạo nhãn phân loại trong kết quả; không sửa dữ liệu nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\", CASE\n    WHEN \"from.[Item].[Item]\" IS NULL THEN 'Missing'\n    WHEN CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294' THEN 'Selected'\n    ELSE 'Other' END AS Item_Group\nFROM data;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cte",
+        "En": "Multi-step query / WITH",
+        "Vi": "Truy vấn nhiều bước / WITH",
+        "BodyEn": "Use a CTE to calculate counts, then filter the aggregated results. Run as one statement.",
+        "BodyVi": "Dùng CTE để tính số dòng rồi lọc kết quả tổng hợp. Chạy toàn bộ dưới dạng một câu lệnh.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\n    FROM data GROUP BY \"from.[Item].[Item]\"\n)\nSELECT * FROM counts\nWHERE Record_Count >= 100\nORDER BY Record_Count DESC;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "rank_top",
+        "En": "Top 3 items per location",
+        "Vi": "Top 3 mã theo mỗi địa điểm",
+        "BodyEn": "First aggregate, then rank within each location. ROW_NUMBER resolves ties using item value. Window functions over large results can be memory-intensive.",
+        "BodyVi": "Tổng hợp trước rồi xếp hạng trong từng địa điểm. ROW_NUMBER phân biệt trường hợp bằng nhau theo mã hàng. Hàm cửa sổ trên dữ liệu lớn có thể tốn RAM.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Location].[Location]\" AS Location_Key, \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1, 2\n), ranked AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY Location_Key\n        ORDER BY Record_Count DESC, Item_Key) AS Rank_No\n    FROM counts\n)\nSELECT * FROM ranked WHERE Rank_No <= 3\nORDER BY Location_Key, Rank_No;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cumulative",
+        "En": "Cumulative record share / Pareto",
+        "Vi": "Tỷ trọng tích lũy / Pareto",
+        "BodyEn": "Aggregate item counts before computing cumulative percentage. Ties are ordered by item.",
+        "BodyVi": "Tổng hợp theo mã trước khi tính phần trăm tích lũy. Trường hợp bằng nhau được sắp theo mã.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1\n)\nSELECT *, ROUND(100.0 * SUM(Record_Count) OVER (\n    ORDER BY Record_Count DESC, Item_Key ROWS UNBOUNDED PRECEDING\n) / NULLIF(SUM(Record_Count) OVER (), 0), 2) AS Cumulative_Pct\nFROM counts ORDER BY Record_Count DESC, Item_Key;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "compare_file",
+        "En": "Compare two Parquet files (template)",
+        "Vi": "So sánh hai tệp Parquet (mẫu)",
+        "BodyEn": "Replace C:/work/other.parquet with an existing file before running. Both files need the indicated column for this comparison. UNION ALL preserves all counts. The UI still opens one primary file.",
+        "BodyVi": "Thay C:/work/other.parquet bằng tệp có thật trước khi chạy. Hai tệp cần có cột được chỉ định. UNION ALL giữ toàn bộ số đếm. Giao diện vẫn mở một tệp chính.",
+        "Code": "SELECT 'Current' AS Dataset, COUNT(*) AS Record_Count,\n       COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Items FROM data\nUNION ALL\nSELECT 'Other', COUNT(*), COUNT(DISTINCT \"from.[Item].[Item]\")\nFROM read_parquet('C:/work/other.parquet');",
+        "Category": "advanced"
+      },
+      {
+        "Key": "join_lookup",
+        "En": "Join with a lookup table",
+        "Vi": "Ghép bảng tra cứu / JOIN",
+        "BodyEn": "The VALUES table is a small example mapping. Replace codes and labels as needed. LEFT JOIN keeps unmatched source rows; lookup codes should be unique to avoid multiplying rows.",
+        "BodyVi": "Bảng VALUES là ví dụ ánh xạ nhỏ. Thay mã và nhãn tùy nhu cầu. LEFT JOIN giữ dòng nguồn không khớp; mã tra cứu nên duy nhất để không nhân số dòng.",
+        "Code": "WITH lookup(code, label) AS (\n    VALUES ('195294', 'Group A'), ('199570', 'Group B')\n)\nSELECT d.*, l.label AS Lookup_Label\nFROM data AS d LEFT JOIN lookup AS l\nON CAST(d.\"from.[Item].[Item]\" AS VARCHAR) = l.code;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "convert_start",
+        "En": "Convert CSV to Parquet",
+        "Vi": "Chuyển CSV sang Parquet",
+        "BodyEn": "Open Converter, click Add CSV / ZIP, select a file, choose the output folder and click Start conversion. The converted file is verified automatically. Enable Open last Parquet in Explorer to inspect it after the batch. Existing outputs are given a numbered filename instead of overwritten.",
+        "BodyVi": "Mở Converter, bấm Add CSV / ZIP, chọn tệp, chọn thư mục đầu ra và bấm Start conversion. Tệp Parquet được tự động kiểm tra. Bật Open last Parquet in Explorer để xem tệp cuối sau khi hoàn thành. Nếu tên đã tồn tại, chương trình thêm số thay vì ghi đè.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_zip",
+        "En": "ZIP and batch conversion",
+        "Vi": "Chuyển đổi ZIP và hàng loạt",
+        "BodyEn": "Select multiple CSV or ZIP files. When a ZIP contains several CSV entries, select the entries to process. Each CSV is converted separately, in sequence. ZIP extraction uses the temporary folder configured in Settings. The original ZIP and CSV files are never automatically deleted.",
+        "BodyVi": "Chọn nhiều tệp CSV hoặc ZIP. Nếu ZIP chứa nhiều CSV, chọn các tệp cần xử lý. Mỗi CSV được chuyển đổi riêng theo thứ tự. ZIP được giải nén vào thư mục tạm trong Settings. Tệp ZIP và CSV gốc không bao giờ bị tự động xóa.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_types",
+        "En": "Preserve identifiers and data types",
+        "Vi": "Giữ nguyên mã và kiểu dữ liệu",
+        "BodyEn": "Auto detects types, which may turn 001 into 1. Select All text to preserve leading zeros, or Overrides and enter exact names, one column=TYPE per line, e.g. from.[Location].[Location]=VARCHAR. Full-file sampling may improve inference but takes longer. Header defaults to Yes; change it if the file has no header. Default CSV encoding is UTF-8.",
+        "BodyVi": "Auto tự xác định kiểu, có thể đổi 001 thành 1. Chọn All text để giữ số 0 đầu, hoặc Overrides và nhập tên cột chính xác theo dạng cột=KIỂU, mỗi dòng một cột, ví dụ from.[Location].[Location]=VARCHAR. Full-file sampling có thể cải thiện nhận dạng kiểu nhưng mất thêm thời gian. Header mặc định Yes; đổi nếu tệp không có tiêu đề. Mã hóa CSV mặc định UTF-8.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_progress",
+        "En": "Progress, waiting and cancellation",
+        "Vi": "Tiến độ, chờ và hủy",
+        "BodyEn": "Progress is for the current phase. The percentage can remain unchanged while DuckDB is working. The elapsed timer and Still working message continue updating; an animated bar means the exact percentage is unavailable. At 100% of a phase the program may still verify and clean up. Cancel stops after a safe boundary; completed files stay. Do not close the application during cleanup.",
+        "BodyVi": "Phần trăm là tiến độ của giai đoạn hiện tại. DuckDB có thể vẫn xử lý dù phần trăm đứng yên. Đồng hồ thời gian và thông báo Still working vẫn cập nhật; thanh chạy động nghĩa là chưa biết phần trăm chính xác. Khi một giai đoạn đạt 100%, chương trình vẫn có thể kiểm tra và dọn tệp tạm. Cancel hủy tại điểm an toàn; các tệp đã hoàn thành được giữ nguyên. Không đóng ứng dụng khi đang dọn dẹp.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_log",
+        "En": "History log and disk space",
+        "Vi": "Nhật ký và dung lượng đĩa",
+        "BodyEn": "Open history log in Converter to view ConversionHistory.log under %LOCALAPPDATA%\\ParquetExplorer. The persistent log includes input/output paths, stages, heartbeats, settings, rows, errors and cleanup. A ZIP may require disk space for its full extracted CSV plus output and DuckDB spill files. The Settings spill limit does not include extracted CSV files. Reduce threads or RAM target if Windows is under memory pressure.",
+        "BodyVi": "Bấm Open history log trong Converter để xem ConversionHistory.log tại %LOCALAPPDATA%\\ParquetExplorer. Nhật ký lưu đường dẫn đầu vào/ra, giai đoạn, heartbeat, cài đặt, số dòng, lỗi và dọn dẹp. ZIP có thể cần đủ dung lượng cho toàn bộ CSV giải nén, Parquet và tệp tạm DuckDB. Giới hạn spill trong Settings không bao gồm CSV giải nén. Giảm số luồng hoặc RAM target nếu Windows thiếu bộ nhớ.",
+        "Code": null,
+        "Category": "convert"
+      }
+    ],
+    "01": [
+      {
+        "Key": "start",
+        "En": "Getting started",
+        "Vi": "Bắt đầu",
+        "BodyEn": "1. Click Open Parquet and choose a .parquet file.\n2. Wait for the initial preview. The header shows the total rows, columns and file size.\n3. Use Explorer for visual filters or SQL editor for custom analysis.\n4. Preview / F5 runs the active tab.\n\nOnly a limited page is displayed; the entire file is not loaded into the table. This guide can stay open while you work.",
+        "BodyVi": "1. Bấm Open Parquet và chọn tệp .parquet.\n2. Chờ xem trước dữ liệu. Phần đầu cửa sổ hiển thị tổng số dòng, số cột và dung lượng tệp.\n3. Dùng Explorer để lọc trực quan hoặc SQL editor để phân tích bằng SQL.\n4. Bấm Preview / F5 để chạy tab đang chọn.\n\nBảng chỉ hiển thị một trang kết quả, không tải toàn bộ dữ liệu vào giao diện. Bạn có thể giữ cửa sổ hướng dẫn mở khi làm việc.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "explorer",
+        "En": "Visual filters & search",
+        "Vi": "Lọc và tìm kiếm",
+        "BodyEn": "In Explorer, select output columns with Ctrl/Shift or All / None / Invert. Select a filter column, operator and value, then click Add. Add more conditions and choose AND (all) or OR (any). Update edits the selected filter; Remove and Clear filters delete conditions. Search is case-insensitive text matching; choose a specific column or All selected columns. Choose Sort and direction, then Preview. Click Count matching for the exact filtered row count. Filters may use columns excluded from output.",
+        "BodyVi": "Trong Explorer, chọn cột bằng Ctrl/Shift hoặc All / None / Invert. Chọn cột lọc, toán tử và giá trị, sau đó bấm Add. Thêm điều kiện và chọn AND (tất cả) hoặc OR (ít nhất một). Update sửa điều kiện đang chọn; Remove và Clear filters xóa điều kiện. Search tìm văn bản không phân biệt hoa thường; chọn một cột hoặc All selected columns. Chọn Sort và chiều sắp xếp rồi bấm Preview. Count matching đếm chính xác số dòng sau lọc. Có thể lọc theo cột không được chọn hiển thị.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "run",
+        "En": "Run SQL / F5",
+        "Vi": "Chạy SQL / F5",
+        "BodyEn": "1. Open a Parquet file.\n2. Click SQL editor in the main window.\n3. Copy SQL below, select the old query (Ctrl+A) inside the editor and paste (Ctrl+V).\n4. Click Preview / F5 in the main window.\n5. Read the result table below the editor.\n\nUse one SELECT or WITH query at a time. The current file is called data. Use double quotes around column names, single quotes around text. Use Explorer SQL converts visual filters into SQL. A preview page limit does not change the query itself.",
+        "BodyVi": "1. Mở tệp Parquet.\n2. Chọn SQL editor trong cửa sổ chính.\n3. Bấm Sao chép SQL bên dưới, chọn câu lệnh cũ (Ctrl+A) trong trình soạn thảo và dán (Ctrl+V).\n4. Bấm Preview / F5 trong cửa sổ chính.\n5. Xem bảng kết quả bên dưới.\n\nMỗi lần chỉ chạy một câu SELECT hoặc WITH. Tệp hiện tại có tên bảng data. Dùng dấu nháy kép cho tên cột và nháy đơn cho văn bản. Use Explorer SQL chuyển bộ lọc thành SQL. Giới hạn trang xem trước không thay đổi câu lệnh SQL.",
+        "Code": "SELECT *\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "schema",
+        "En": "Inspect column names",
+        "Vi": "Kiểm tra tên cột",
+        "BodyEn": "This query displays column names and data types as rows. Use the exact names in double quotes in later examples. This reads the view metadata, not the source records.",
+        "BodyVi": "Câu lệnh hiển thị tên và kiểu dữ liệu của các cột theo từng dòng. Dùng đúng tên cột trong dấu nháy kép ở các ví dụ sau. Câu lệnh đọc thông tin cấu trúc của view, không đọc bản ghi nguồn.",
+        "Code": "SELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_schema = 'main' AND table_name = 'data'\nORDER BY ordinal_position;",
+        "Category": "start"
+      },
+      {
+        "Key": "columns",
+        "En": "Select columns",
+        "Vi": "Chọn cột",
+        "BodyEn": "Return only the selected columns. To exclude a column instead, use SELECT * EXCLUDE (\"column name\") FROM data. A narrower result can reduce reads and export size.",
+        "BodyVi": "Chỉ trả về các cột được chọn. Để loại một cột, dùng SELECT * EXCLUDE (\"tên cột\") FROM data. Giảm số cột có thể giảm lượng dữ liệu đọc và dung lượng xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\"\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "where",
+        "En": "Filter with WHERE",
+        "Vi": "Lọc bằng WHERE",
+        "BodyEn": "Replace 195294 with the value you want. CAST makes this example work for text or numeric item identifiers. Use AND / OR to combine conditions. For numeric comparisons, use the column’s numeric type directly when appropriate.",
+        "BodyVi": "Thay 195294 bằng giá trị muốn tìm. CAST giúp ví dụ hoạt động với mã dạng số hoặc văn bản. Dùng AND / OR để kết hợp điều kiện. Với so sánh số, nên dùng trực tiếp kiểu số của cột nếu phù hợp.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294';",
+        "Category": "filter"
+      },
+      {
+        "Key": "search",
+        "En": "Search text",
+        "Vi": "Tìm kiếm văn bản",
+        "BodyEn": "Replace 195 with the text to find. ILIKE ignores letter case; % matches any number of characters and _ matches one character. For a literal substring use contains(lower(CAST(column AS VARCHAR)), lower('text')).",
+        "BodyVi": "Thay 195 bằng nội dung cần tìm. ILIKE không phân biệt hoa thường; % đại diện cho chuỗi ký tự bất kỳ và _ đại diện cho một ký tự. Nếu muốn tìm chuỗi nguyên văn, dùng contains(lower(CAST(cột AS VARCHAR)), lower('text')).",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) ILIKE '%195%';",
+        "Category": "filter"
+      },
+      {
+        "Key": "sort",
+        "En": "Sort & top rows",
+        "Vi": "Sắp xếp và giới hạn",
+        "BodyEn": "DESC sorts descending; ASC sorts ascending. LIMIT 10 restricts the actual query result to 10 rows, including exports. Delete LIMIT to export all matching rows. Without ORDER BY, row order is not guaranteed.",
+        "BodyVi": "DESC sắp xếp giảm dần; ASC sắp xếp tăng dần. LIMIT 10 giới hạn kết quả thực sự còn 10 dòng, kể cả khi xuất. Xóa LIMIT để xuất tất cả dòng phù hợp. Không có ORDER BY thì thứ tự dòng không được đảm bảo.",
+        "Code": "SELECT *\nFROM data\nORDER BY \"from.[Item].[Item]\" DESC NULLS LAST\nLIMIT 10;",
+        "Category": "filter"
+      },
+      {
+        "Key": "count",
+        "En": "Count all rows",
+        "Vi": "Đếm tổng số dòng",
+        "BodyEn": "COUNT(*) counts records, including records with NULL values. Click Preview to see one row containing the total. Count matching on this aggregate query would count its result rows (one), not the original records.",
+        "BodyVi": "COUNT(*) đếm số dòng, kể cả dòng có giá trị NULL. Bấm Preview để xem một dòng chứa tổng số bản ghi. Count matching đối với câu tổng hợp này sẽ đếm số dòng kết quả (một), không phải số bản ghi nguồn.",
+        "Code": "SELECT COUNT(*) AS Total_Rows\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group",
+        "En": "Group & count items",
+        "Vi": "Nhóm và đếm theo mã",
+        "BodyEn": "Count records per item and sort by the most frequent items. COUNT(*) counts records, not product units. To calculate physical quantity use SUM on the actual numeric quantity column. Remove ORDER BY if sorting is unnecessary.",
+        "BodyVi": "Đếm số bản ghi theo từng mã và sắp xếp từ mã xuất hiện nhiều nhất. COUNT(*) đếm bản ghi, không phải số lượng hàng hóa. Để tính số lượng thực tế, dùng SUM trên cột số lượng kiểu số. Bỏ ORDER BY nếu không cần sắp xếp.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group2",
+        "En": "Group by multiple columns",
+        "Vi": "Nhóm theo nhiều cột",
+        "BodyEn": "Count records for each combination of item and location (or the selected example columns). Every non-aggregated selected column must appear in GROUP BY.",
+        "BodyVi": "Đếm bản ghi theo từng tổ hợp mã và địa điểm (hoặc các cột ví dụ được chọn). Mọi cột SELECT không dùng hàm tổng hợp phải xuất hiện trong GROUP BY.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "distinct",
+        "En": "Unique values",
+        "Vi": "Giá trị duy nhất",
+        "BodyEn": "DISTINCT lists unique values (including one NULL if present). To count unique non-NULL values, use COUNT(DISTINCT column) instead.",
+        "BodyVi": "DISTINCT liệt kê các giá trị duy nhất (gồm một NULL nếu có). Để đếm số giá trị duy nhất không NULL, dùng COUNT(DISTINCT cột).",
+        "Code": "SELECT DISTINCT \"from.[Item].[Item]\"\nFROM data\nORDER BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "unique_count",
+        "En": "Count unique values",
+        "Vi": "Đếm giá trị duy nhất",
+        "BodyEn": "COUNT(DISTINCT ...) counts unique non-NULL values. This may require more RAM or temporary storage than COUNT(*).",
+        "BodyVi": "COUNT(DISTINCT ...) đếm các giá trị khác nhau không NULL. Có thể cần nhiều RAM hoặc dung lượng tạm hơn COUNT(*).",
+        "Code": "SELECT COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing",
+        "En": "Missing values",
+        "Vi": "Giá trị thiếu (NULL)",
+        "BodyEn": "IS NULL finds missing values. Use IS NOT NULL for available values. Empty strings and zero are not NULL.",
+        "BodyVi": "IS NULL tìm giá trị thiếu. Dùng IS NOT NULL để tìm giá trị có dữ liệu. Chuỗi rỗng và số 0 không phải NULL.",
+        "Code": "SELECT COUNT(*) AS Missing_Rows\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "stats",
+        "En": "Sum, average, min & max",
+        "Vi": "Tổng, trung bình, min/max",
+        "BodyEn": "No numeric column was detected; TRY_CAST is only a syntax example and may yield NULL or meaningless statistics on identifiers. Choose the actual measurement or quantity column before interpreting results. SUM, AVG, MIN and MAX ignore NULLs.",
+        "BodyVi": "Không phát hiện cột số; TRY_CAST chỉ minh họa cú pháp và có thể trả về NULL hoặc thống kê vô nghĩa với mã định danh. Chọn đúng cột đo lường hoặc số lượng trước khi diễn giải. SUM, AVG, MIN và MAX bỏ qua NULL.",
+        "Code": "SELECT SUM(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Total,\n       AVG(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Average,\n       MIN(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Minimum,\n       MAX(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Maximum\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "export",
+        "En": "Export SQL results",
+        "Vi": "Xuất kết quả SQL",
+        "BodyEn": "1. Run the desired query with Preview / F5 and inspect the output.\n2. Keep SQL editor selected (or Explorer if using filters).\n3. Do not change the query or filters unless you want a different export.\n4. Click Export CSV or Export Parquet in the main window.\n5. Choose a destination and confirm.\n6. Wait for Export complete; open the output folder if desired.\n\nExport reruns the current query and writes ALL its result rows, not just the preview. An explicit LIMIT still applies. CSV is useful for small Excel results (Excel worksheets support 1,048,576 rows including headers); Parquet is preferable for large typed data. Copy rows only copies displayed values. Choose a different path from your original file.",
+        "BodyVi": "1. Chạy câu lệnh bằng Preview / F5 và kiểm tra kết quả.\n2. Giữ tab SQL editor đang chọn (hoặc Explorer nếu dùng bộ lọc).\n3. Không sửa SQL/bộ lọc nếu muốn xuất đúng kết quả đó.\n4. Bấm Export CSV hoặc Export Parquet ở cửa sổ chính.\n5. Chọn nơi lưu và xác nhận.\n6. Chờ Export complete; có thể mở thư mục kết quả.\n\nXuất dữ liệu sẽ chạy lại câu lệnh hiện tại và ghi TẤT CẢ dòng kết quả, không chỉ trang xem trước. LIMIT trong SQL vẫn có hiệu lực. CSV phù hợp với kết quả nhỏ để mở Excel (tối đa 1.048.576 dòng mỗi trang tính, gồm tiêu đề); Parquet phù hợp cho dữ liệu lớn và giữ kiểu dữ liệu. Copy rows chỉ sao chép giá trị đang hiển thị. Chọn đường dẫn khác tệp nguồn.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "performance",
+        "En": "Large files & cancellation",
+        "Vi": "Tệp lớn và hủy truy vấn",
+        "BodyEn": "Settings controls DuckDB RAM target, worker threads, spill limit and temporary folder. Start with 2 GB RAM, 2–4 threads and a local SSD with adequate free space. The memory target is not a hard process limit. Page size controls displayed rows only. Exact counts, GROUP BY, sorting and exports may scan many records. Cancel interrupts an active operation; wait for cleanup before starting another. The progress bar may show an estimate or an indeterminate animation. For reproducible pagination, use ORDER BY with a unique tie-breaker where possible.",
+        "BodyVi": "Settings chỉnh mục tiêu RAM DuckDB, số luồng, giới hạn dung lượng tạm và thư mục tạm. Bắt đầu với RAM 2 GB, 2–4 luồng và SSD nội bộ còn đủ chỗ. Mục tiêu RAM không phải giới hạn cứng của tiến trình. Page size chỉ giới hạn số dòng hiển thị. Đếm chính xác, GROUP BY, sắp xếp và xuất có thể quét nhiều bản ghi. Cancel ngắt thao tác; chờ dọn dẹp trước khi chạy tiếp. Thanh tiến độ có thể hiển thị ước tính hoặc hoạt ảnh không xác định. Để phân trang ổn định, dùng ORDER BY kèm cột phân biệt duy nhất nếu có.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "errors",
+        "En": "Troubleshooting",
+        "Vi": "Xử lý lỗi",
+        "BodyEn": "Binder / column not found: verify exact column names and use double quotes. Conversion error: check column type and value, or use TRY_CAST to return NULL for invalid conversions. Out of memory: select fewer columns, reduce threads or use a suitable RAM target and spill disk. If the result table still shows old columns, click Preview / F5 in SQL editor and wait for completion. On error or cancellation, the old preview may remain; check the status before exporting.",
+        "BodyVi": "Binder / column not found: kiểm tra đúng tên cột và dùng dấu nháy kép. Conversion error: kiểm tra kiểu cột và giá trị hoặc dùng TRY_CAST để trả NULL nếu không chuyển đổi được. Out of memory: giảm số cột, giảm số luồng hoặc chỉnh RAM và ổ đĩa tạm phù hợp. Nếu bảng còn hiển thị cột cũ, bấm Preview / F5 trong SQL editor và chờ hoàn tất. Khi lỗi hoặc hủy, bảng xem trước cũ có thể còn hiển thị; kiểm tra trạng thái trước khi xuất.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "exclude",
+        "En": "Exclude a column",
+        "Vi": "Loại bỏ cột",
+        "BodyEn": "Exclude one column without listing the others. Requires at least two source columns; for a one-column file the example keeps that column.",
+        "BodyVi": "Loại một cột mà không cần liệt kê các cột còn lại. Cần ít nhất hai cột nguồn; nếu chỉ có một cột, ví dụ giữ nguyên cột đó.",
+        "Code": "SELECT * EXCLUDE (\"from.[Item].[Item]\")\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "and_or",
+        "En": "Combine AND / OR",
+        "Vi": "Kết hợp AND / OR",
+        "BodyEn": "Parentheses control which conditions are combined. Replace both item codes and location 001.",
+        "BodyVi": "Dấu ngoặc xác định nhóm điều kiện. Thay hai mã hàng và địa điểm 001 theo nhu cầu.",
+        "Code": "SELECT *\nFROM data\nWHERE (CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294'\n    OR CAST(\"from.[Item].[Item]\" AS VARCHAR) = '199570')\n  AND CAST(\"from.[Location].[Location]\" AS VARCHAR) = '001';",
+        "Category": "filter"
+      },
+      {
+        "Key": "in_list",
+        "En": "Filter a list of values",
+        "Vi": "Lọc danh sách giá trị",
+        "BodyEn": "IN is shorthand for multiple OR equality tests. Edit the quoted item codes.",
+        "BodyVi": "IN thay cho nhiều điều kiện OR bằng nhau. Sửa các mã trong dấu nháy đơn.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) IN ('195294', '199570', '409248');",
+        "Category": "filter"
+      },
+      {
+        "Key": "not_in",
+        "En": "Exclude a list",
+        "Vi": "Loại danh sách giá trị",
+        "BodyEn": "NOT IN excludes the listed codes. Add OR column IS NULL if missing codes should remain.",
+        "BodyVi": "NOT IN loại các mã trong danh sách. Thêm OR cột IS NULL nếu muốn giữ mã thiếu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) NOT IN ('195294', '199570')\n   OR \"from.[Item].[Item]\" IS NULL;",
+        "Category": "filter"
+      },
+      {
+        "Key": "numeric_range",
+        "En": "Numeric range / BETWEEN",
+        "Vi": "Khoảng giá trị số",
+        "BodyEn": "BETWEEN includes both endpoints. No numeric field detected: this uses TRY_CAST on the example field. Replace it with a real measurement or quantity before interpreting the result. ",
+        "BodyVi": "BETWEEN bao gồm cả hai đầu mút. Không tìm thấy cột số: ví dụ dùng TRY_CAST trên cột mẫu. Hãy thay bằng cột số đo hoặc số lượng thực trước khi diễn giải. ",
+        "Code": "SELECT *\nFROM data\nWHERE TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE) BETWEEN 10 AND 100;",
+        "Category": "filter"
+      },
+      {
+        "Key": "prefix",
+        "En": "Starts / ends with",
+        "Vi": "Bắt đầu / kết thúc bằng",
+        "BodyEn": "Use LIKE with % for a prefix or suffix. Change the sample values.",
+        "BodyVi": "Dùng LIKE với % để tìm tiền tố hoặc hậu tố. Thay giá trị mẫu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '195%'\n   OR CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '%248';",
+        "Category": "filter"
+      },
+      {
+        "Key": "literal_search",
+        "En": "Literal substring search",
+        "Vi": "Tìm chuỗi nguyên văn",
+        "BodyEn": "contains treats % and _ as ordinary characters; lower makes matching case-insensitive.",
+        "BodyVi": "contains coi % và _ là ký tự thông thường; lower giúp tìm không phân biệt hoa thường.",
+        "Code": "SELECT *\nFROM data\nWHERE contains(lower(CAST(\"from.[Item].[Item]\" AS VARCHAR)), lower('195'));",
+        "Category": "filter"
+      },
+      {
+        "Key": "regex",
+        "En": "Pattern matching / regex",
+        "Vi": "Tìm theo mẫu regex",
+        "BodyEn": "Find codes consisting of exactly six digits; ^ and $ mark the string boundaries.",
+        "BodyVi": "Tìm mã gồm đúng sáu chữ số; ^ và $ đánh dấu đầu và cuối chuỗi.",
+        "Code": "SELECT *\nFROM data\nWHERE regexp_matches(CAST(\"from.[Item].[Item]\" AS VARCHAR), '^[0-9]{6}$');",
+        "Category": "filter"
+      },
+      {
+        "Key": "clean_text",
+        "En": "Normalize text",
+        "Vi": "Chuẩn hóa văn bản",
+        "BodyEn": "Trim spaces and convert to uppercase in a new output column. The source is unchanged.",
+        "BodyVi": "Bỏ khoảng trắng đầu/cuối và đổi thành chữ hoa trong cột kết quả mới. Không sửa tệp nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS Original_Value,\n       upper(trim(CAST(\"from.[Item].[Item]\" AS VARCHAR))) AS Clean_Value\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "having",
+        "En": "Filter grouped results / HAVING",
+        "Vi": "Lọc kết quả nhóm / HAVING",
+        "BodyEn": "Find codes occurring at least 100 times. WHERE filters source rows; HAVING filters aggregate groups.",
+        "BodyVi": "Tìm mã xuất hiện ít nhất 100 lần. WHERE lọc dòng nguồn; HAVING lọc nhóm đã tổng hợp.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nHAVING COUNT(*) >= 100\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "percent",
+        "En": "Share of all records (%)",
+        "Vi": "Tỷ trọng bản ghi (%)",
+        "BodyEn": "Calculate each item’s percentage of all records, including the NULL group if present.",
+        "BodyVi": "Tính tỷ lệ bản ghi của từng mã trên toàn bộ dữ liệu, gồm nhóm NULL nếu có.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count,\n       ROUND(100.0 * COUNT(*) / NULLIF(SUM(COUNT(*)) OVER (), 0), 2) AS Share_Pct\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "conditional",
+        "En": "Conditional counts",
+        "Vi": "Đếm theo điều kiện",
+        "BodyEn": "Count all rows, selected codes and other non-NULL codes. NULL codes are not included in Other_Count.",
+        "BodyVi": "Đếm tổng số dòng, mã được chọn và các mã khác không NULL. Other_Count không bao gồm NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294') AS Selected_Count,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) <> '195294') AS Other_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "stats_group",
+        "En": "Statistics by group",
+        "Vi": "Thống kê theo nhóm",
+        "BodyEn": "No numeric field detected: this uses TRY_CAST on the example field. Replace it with a real measurement or quantity before interpreting the result. COUNT(value) counts valid non-NULL numeric values; STDDEV_SAMP needs at least two values.",
+        "BodyVi": "Không tìm thấy cột số: ví dụ dùng TRY_CAST trên cột mẫu. Hãy thay bằng cột số đo hoặc số lượng thực trước khi diễn giải. COUNT(value) đếm giá trị số không NULL; STDDEV_SAMP cần ít nhất hai giá trị.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Valid_Count,\n       SUM(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Total_Value, AVG(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Mean_Value,\n       STDDEV_SAMP(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Std_Dev\nFROM data\nGROUP BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "quantiles",
+        "En": "Median and percentiles",
+        "Vi": "Trung vị và phân vị",
+        "BodyEn": "No numeric field detected: this uses TRY_CAST on the example field. Replace it with a real measurement or quantity before interpreting the result. Exact percentiles can be expensive for very large data.",
+        "BodyVi": "Không tìm thấy cột số: ví dụ dùng TRY_CAST trên cột mẫu. Hãy thay bằng cột số đo hoặc số lượng thực trước khi diễn giải. Phân vị chính xác có thể tốn tài nguyên với dữ liệu rất lớn.",
+        "Code": "SELECT median(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE)) AS Median_Value,\n       quantile_cont(TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE), 0.95) AS P95\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing_summary",
+        "En": "Missing-value summary",
+        "Vi": "Thống kê dữ liệu thiếu",
+        "BodyEn": "Compare total rows and non-NULL values. Empty strings are not NULL.",
+        "BodyVi": "So sánh tổng dòng và số giá trị không NULL. Chuỗi rỗng khác NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(\"from.[Item].[Item]\") AS Non_Null,\n       COUNT(*) - COUNT(\"from.[Item].[Item]\") AS Missing_Count\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "blank_values",
+        "En": "Find NULL or blank text",
+        "Vi": "Tìm NULL hoặc chuỗi rỗng",
+        "BodyEn": "Find NULL, empty strings and values made only of spaces.",
+        "BodyVi": "Tìm NULL, chuỗi rỗng hoặc giá trị chỉ gồm khoảng trắng.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL OR trim(CAST(\"from.[Item].[Item]\" AS VARCHAR)) = '';",
+        "Category": "quality"
+      },
+      {
+        "Key": "invalid_numbers",
+        "En": "Find invalid numeric values",
+        "Vi": "Tìm giá trị số không hợp lệ",
+        "BodyEn": "TRY_CAST returns NULL if conversion fails. This finds non-NULL values that cannot become numbers. Only useful for a field expected to contain numbers.",
+        "BodyVi": "TRY_CAST trả NULL khi không chuyển được kiểu. Tìm giá trị không NULL nhưng không chuyển thành số được. Chỉ dùng cho cột dự kiến chứa số.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NOT NULL\n  AND TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE) IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "duplicate_keys",
+        "En": "Repeated item/location keys",
+        "Vi": "Tìm tổ hợp mã/địa điểm lặp",
+        "BodyEn": "Repeated keys do not prove duplicate records; there may be legitimate multiple transactions.",
+        "BodyVi": "Tổ hợp lặp không chứng minh bản ghi trùng; có thể là nhiều giao dịch hợp lệ.",
+        "Code": "SELECT \"from.[Item].[Item]\", \"from.[Location].[Location]\", COUNT(*) AS Occurrences\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nHAVING COUNT(*) > 1\nORDER BY Occurrences DESC;",
+        "Category": "quality"
+      },
+      {
+        "Key": "distinct_rows",
+        "En": "Remove exact duplicate rows",
+        "Vi": "Loại dòng trùng hoàn toàn",
+        "BodyEn": "DISTINCT removes identical output rows. It can be expensive; verify that repeated records are not meaningful before exporting.",
+        "BodyVi": "DISTINCT loại các dòng kết quả giống hệt nhau. Có thể tốn tài nguyên; kiểm tra bản ghi lặp không mang ý nghĩa nghiệp vụ trước khi xuất.",
+        "Code": "SELECT DISTINCT *\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "date_parse",
+        "En": "Convert text into dates",
+        "Vi": "Chuyển văn bản thành ngày",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. The format %d-%b-%y handles 15-Feb-27. Change the format if necessary.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Định dạng %d-%b-%y đọc 15-Feb-27. Thay định dạng nếu cần.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS Parsed_Date\nFROM data\nLIMIT 100;",
+        "Category": "date"
+      },
+      {
+        "Key": "date_range",
+        "En": "Filter a date range",
+        "Vi": "Lọc khoảng thời gian",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. The end boundary is exclusive: this example covers February 2027.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Mốc kết thúc không bao gồm: ví dụ lọc tháng 2/2027.",
+        "Code": "WITH parsed AS (\n    SELECT *, COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS guide_date FROM data\n)\nSELECT * EXCLUDE (guide_date) FROM parsed\nWHERE guide_date >= DATE '2027-02-01'\n  AND guide_date < DATE '2027-03-01';",
+        "Category": "date"
+      },
+      {
+        "Key": "by_month",
+        "En": "Monthly record counts",
+        "Vi": "Đếm bản ghi theo tháng",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS guide_date FROM data\n)\nSELECT date_trunc('month', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "by_week",
+        "En": "Weekly record counts",
+        "Vi": "Đếm bản ghi theo tuần",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS guide_date FROM data\n)\nSELECT date_trunc('week', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "item_locations",
+        "En": "Distinct locations per item",
+        "Vi": "Số địa điểm khác nhau theo mã",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. COUNT(DISTINCT) excludes NULL locations.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. COUNT(DISTINCT) không đếm địa điểm NULL.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(DISTINCT \"from.[Location].[Location]\") AS Location_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Location_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "demand_counts",
+        "En": "Count by demand type",
+        "Vi": "Đếm theo loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Counts records, not demand units.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm bản ghi, không phải số lượng nhu cầu.",
+        "Code": "SELECT \"to.[Demand Type].[Demand Type]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"to.[Demand Type].[Demand Type]\"\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_flow",
+        "En": "From item → to item",
+        "Vi": "Luồng mã nguồn → mã đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Group by the source/destination pair. This is a frequency summary, not a quantity flow.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Nhóm theo cặp mã nguồn/đích. Đây là tần suất bản ghi, không phải lượng hàng.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS From_Item, \"to.[Item].[Item]\" AS To_Item,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "location_flow",
+        "En": "From location → to location",
+        "Vi": "Luồng địa điểm nguồn → đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count source-to-destination location pairs.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm theo từng cặp địa điểm nguồn và đích.",
+        "Code": "SELECT \"from.[Location].[Location]\" AS From_Location, \"to.[Location].[Location]\" AS To_Location,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_demand",
+        "En": "Item and demand type",
+        "Vi": "Mã hàng và loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count forecast and order records separately. Edit the demand labels to match your data.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm riêng bản ghi dự báo và đơn hàng. Sửa nhãn nhu cầu đúng với dữ liệu.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_FCST') AS Forecast_Records,\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_ORDER') AS Order_Records\nFROM data GROUP BY \"from.[Item].[Item]\";",
+        "Category": "business"
+      },
+      {
+        "Key": "item_top",
+        "En": "Top 10 items by record count",
+        "Vi": "10 mã có nhiều bản ghi nhất",
+        "BodyEn": "Returns only 10 groups. LIMIT applies to export too.",
+        "BodyVi": "Chỉ trả 10 nhóm. LIMIT cũng áp dụng khi xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC, \"from.[Item].[Item]\"\nLIMIT 10;",
+        "Category": "business"
+      },
+      {
+        "Key": "case_when",
+        "En": "Create categories / CASE WHEN",
+        "Vi": "Tạo nhóm bằng CASE WHEN",
+        "BodyEn": "Create a derived label; the original data is not modified.",
+        "BodyVi": "Tạo nhãn phân loại trong kết quả; không sửa dữ liệu nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\", CASE\n    WHEN \"from.[Item].[Item]\" IS NULL THEN 'Missing'\n    WHEN CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294' THEN 'Selected'\n    ELSE 'Other' END AS Item_Group\nFROM data;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cte",
+        "En": "Multi-step query / WITH",
+        "Vi": "Truy vấn nhiều bước / WITH",
+        "BodyEn": "Use a CTE to calculate counts, then filter the aggregated results. Run as one statement.",
+        "BodyVi": "Dùng CTE để tính số dòng rồi lọc kết quả tổng hợp. Chạy toàn bộ dưới dạng một câu lệnh.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\n    FROM data GROUP BY \"from.[Item].[Item]\"\n)\nSELECT * FROM counts\nWHERE Record_Count >= 100\nORDER BY Record_Count DESC;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "rank_top",
+        "En": "Top 3 items per location",
+        "Vi": "Top 3 mã theo mỗi địa điểm",
+        "BodyEn": "First aggregate, then rank within each location. ROW_NUMBER resolves ties using item value. Window functions over large results can be memory-intensive.",
+        "BodyVi": "Tổng hợp trước rồi xếp hạng trong từng địa điểm. ROW_NUMBER phân biệt trường hợp bằng nhau theo mã hàng. Hàm cửa sổ trên dữ liệu lớn có thể tốn RAM.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Location].[Location]\" AS Location_Key, \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1, 2\n), ranked AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY Location_Key\n        ORDER BY Record_Count DESC, Item_Key) AS Rank_No\n    FROM counts\n)\nSELECT * FROM ranked WHERE Rank_No <= 3\nORDER BY Location_Key, Rank_No;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cumulative",
+        "En": "Cumulative record share / Pareto",
+        "Vi": "Tỷ trọng tích lũy / Pareto",
+        "BodyEn": "Aggregate item counts before computing cumulative percentage. Ties are ordered by item.",
+        "BodyVi": "Tổng hợp theo mã trước khi tính phần trăm tích lũy. Trường hợp bằng nhau được sắp theo mã.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1\n)\nSELECT *, ROUND(100.0 * SUM(Record_Count) OVER (\n    ORDER BY Record_Count DESC, Item_Key ROWS UNBOUNDED PRECEDING\n) / NULLIF(SUM(Record_Count) OVER (), 0), 2) AS Cumulative_Pct\nFROM counts ORDER BY Record_Count DESC, Item_Key;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "compare_file",
+        "En": "Compare two Parquet files (template)",
+        "Vi": "So sánh hai tệp Parquet (mẫu)",
+        "BodyEn": "Replace C:/work/other.parquet with an existing file before running. Both files need the indicated column for this comparison. UNION ALL preserves all counts. The UI still opens one primary file.",
+        "BodyVi": "Thay C:/work/other.parquet bằng tệp có thật trước khi chạy. Hai tệp cần có cột được chỉ định. UNION ALL giữ toàn bộ số đếm. Giao diện vẫn mở một tệp chính.",
+        "Code": "SELECT 'Current' AS Dataset, COUNT(*) AS Record_Count,\n       COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Items FROM data\nUNION ALL\nSELECT 'Other', COUNT(*), COUNT(DISTINCT \"from.[Item].[Item]\")\nFROM read_parquet('C:/work/other.parquet');",
+        "Category": "advanced"
+      },
+      {
+        "Key": "join_lookup",
+        "En": "Join with a lookup table",
+        "Vi": "Ghép bảng tra cứu / JOIN",
+        "BodyEn": "The VALUES table is a small example mapping. Replace codes and labels as needed. LEFT JOIN keeps unmatched source rows; lookup codes should be unique to avoid multiplying rows.",
+        "BodyVi": "Bảng VALUES là ví dụ ánh xạ nhỏ. Thay mã và nhãn tùy nhu cầu. LEFT JOIN giữ dòng nguồn không khớp; mã tra cứu nên duy nhất để không nhân số dòng.",
+        "Code": "WITH lookup(code, label) AS (\n    VALUES ('195294', 'Group A'), ('199570', 'Group B')\n)\nSELECT d.*, l.label AS Lookup_Label\nFROM data AS d LEFT JOIN lookup AS l\nON CAST(d.\"from.[Item].[Item]\" AS VARCHAR) = l.code;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "convert_start",
+        "En": "Convert CSV to Parquet",
+        "Vi": "Chuyển CSV sang Parquet",
+        "BodyEn": "Open Converter, click Add CSV / ZIP, select a file, choose the output folder and click Start conversion. The converted file is verified automatically. Enable Open last Parquet in Explorer to inspect it after the batch. Existing outputs are given a numbered filename instead of overwritten.",
+        "BodyVi": "Mở Converter, bấm Add CSV / ZIP, chọn tệp, chọn thư mục đầu ra và bấm Start conversion. Tệp Parquet được tự động kiểm tra. Bật Open last Parquet in Explorer để xem tệp cuối sau khi hoàn thành. Nếu tên đã tồn tại, chương trình thêm số thay vì ghi đè.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_zip",
+        "En": "ZIP and batch conversion",
+        "Vi": "Chuyển đổi ZIP và hàng loạt",
+        "BodyEn": "Select multiple CSV or ZIP files. When a ZIP contains several CSV entries, select the entries to process. Each CSV is converted separately, in sequence. ZIP extraction uses the temporary folder configured in Settings. The original ZIP and CSV files are never automatically deleted.",
+        "BodyVi": "Chọn nhiều tệp CSV hoặc ZIP. Nếu ZIP chứa nhiều CSV, chọn các tệp cần xử lý. Mỗi CSV được chuyển đổi riêng theo thứ tự. ZIP được giải nén vào thư mục tạm trong Settings. Tệp ZIP và CSV gốc không bao giờ bị tự động xóa.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_types",
+        "En": "Preserve identifiers and data types",
+        "Vi": "Giữ nguyên mã và kiểu dữ liệu",
+        "BodyEn": "Auto detects types, which may turn 001 into 1. Select All text to preserve leading zeros, or Overrides and enter exact names, one column=TYPE per line, e.g. from.[Location].[Location]=VARCHAR. Full-file sampling may improve inference but takes longer. Header defaults to Yes; change it if the file has no header. Default CSV encoding is UTF-8.",
+        "BodyVi": "Auto tự xác định kiểu, có thể đổi 001 thành 1. Chọn All text để giữ số 0 đầu, hoặc Overrides và nhập tên cột chính xác theo dạng cột=KIỂU, mỗi dòng một cột, ví dụ from.[Location].[Location]=VARCHAR. Full-file sampling có thể cải thiện nhận dạng kiểu nhưng mất thêm thời gian. Header mặc định Yes; đổi nếu tệp không có tiêu đề. Mã hóa CSV mặc định UTF-8.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_progress",
+        "En": "Progress, waiting and cancellation",
+        "Vi": "Tiến độ, chờ và hủy",
+        "BodyEn": "Progress is for the current phase. The percentage can remain unchanged while DuckDB is working. The elapsed timer and Still working message continue updating; an animated bar means the exact percentage is unavailable. At 100% of a phase the program may still verify and clean up. Cancel stops after a safe boundary; completed files stay. Do not close the application during cleanup.",
+        "BodyVi": "Phần trăm là tiến độ của giai đoạn hiện tại. DuckDB có thể vẫn xử lý dù phần trăm đứng yên. Đồng hồ thời gian và thông báo Still working vẫn cập nhật; thanh chạy động nghĩa là chưa biết phần trăm chính xác. Khi một giai đoạn đạt 100%, chương trình vẫn có thể kiểm tra và dọn tệp tạm. Cancel hủy tại điểm an toàn; các tệp đã hoàn thành được giữ nguyên. Không đóng ứng dụng khi đang dọn dẹp.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_log",
+        "En": "History log and disk space",
+        "Vi": "Nhật ký và dung lượng đĩa",
+        "BodyEn": "Open history log in Converter to view ConversionHistory.log under %LOCALAPPDATA%\\ParquetExplorer. The persistent log includes input/output paths, stages, heartbeats, settings, rows, errors and cleanup. A ZIP may require disk space for its full extracted CSV plus output and DuckDB spill files. The Settings spill limit does not include extracted CSV files. Reduce threads or RAM target if Windows is under memory pressure.",
+        "BodyVi": "Bấm Open history log trong Converter để xem ConversionHistory.log tại %LOCALAPPDATA%\\ParquetExplorer. Nhật ký lưu đường dẫn đầu vào/ra, giai đoạn, heartbeat, cài đặt, số dòng, lỗi và dọn dẹp. ZIP có thể cần đủ dung lượng cho toàn bộ CSV giải nén, Parquet và tệp tạm DuckDB. Giới hạn spill trong Settings không bao gồm CSV giải nén. Giảm số luồng hoặc RAM target nếu Windows thiếu bộ nhớ.",
+        "Code": null,
+        "Category": "convert"
+      }
+    ],
+    "10": [
+      {
+        "Key": "start",
+        "En": "Getting started",
+        "Vi": "Bắt đầu",
+        "BodyEn": "1. Click Open Parquet and choose a .parquet file.\n2. Wait for the initial preview. The header shows the total rows, columns and file size.\n3. Use Explorer for visual filters or SQL editor for custom analysis.\n4. Preview / F5 runs the active tab.\n\nOnly a limited page is displayed; the entire file is not loaded into the table. This guide can stay open while you work.",
+        "BodyVi": "1. Bấm Open Parquet và chọn tệp .parquet.\n2. Chờ xem trước dữ liệu. Phần đầu cửa sổ hiển thị tổng số dòng, số cột và dung lượng tệp.\n3. Dùng Explorer để lọc trực quan hoặc SQL editor để phân tích bằng SQL.\n4. Bấm Preview / F5 để chạy tab đang chọn.\n\nBảng chỉ hiển thị một trang kết quả, không tải toàn bộ dữ liệu vào giao diện. Bạn có thể giữ cửa sổ hướng dẫn mở khi làm việc.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "explorer",
+        "En": "Visual filters & search",
+        "Vi": "Lọc và tìm kiếm",
+        "BodyEn": "In Explorer, select output columns with Ctrl/Shift or All / None / Invert. Select a filter column, operator and value, then click Add. Add more conditions and choose AND (all) or OR (any). Update edits the selected filter; Remove and Clear filters delete conditions. Search is case-insensitive text matching; choose a specific column or All selected columns. Choose Sort and direction, then Preview. Click Count matching for the exact filtered row count. Filters may use columns excluded from output.",
+        "BodyVi": "Trong Explorer, chọn cột bằng Ctrl/Shift hoặc All / None / Invert. Chọn cột lọc, toán tử và giá trị, sau đó bấm Add. Thêm điều kiện và chọn AND (tất cả) hoặc OR (ít nhất một). Update sửa điều kiện đang chọn; Remove và Clear filters xóa điều kiện. Search tìm văn bản không phân biệt hoa thường; chọn một cột hoặc All selected columns. Chọn Sort và chiều sắp xếp rồi bấm Preview. Count matching đếm chính xác số dòng sau lọc. Có thể lọc theo cột không được chọn hiển thị.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "run",
+        "En": "Run SQL / F5",
+        "Vi": "Chạy SQL / F5",
+        "BodyEn": "1. Open a Parquet file.\n2. Click SQL editor in the main window.\n3. Copy SQL below, select the old query (Ctrl+A) inside the editor and paste (Ctrl+V).\n4. Click Preview / F5 in the main window.\n5. Read the result table below the editor.\n\nUse one SELECT or WITH query at a time. The current file is called data. Use double quotes around column names, single quotes around text. Use Explorer SQL converts visual filters into SQL. A preview page limit does not change the query itself.",
+        "BodyVi": "1. Mở tệp Parquet.\n2. Chọn SQL editor trong cửa sổ chính.\n3. Bấm Sao chép SQL bên dưới, chọn câu lệnh cũ (Ctrl+A) trong trình soạn thảo và dán (Ctrl+V).\n4. Bấm Preview / F5 trong cửa sổ chính.\n5. Xem bảng kết quả bên dưới.\n\nMỗi lần chỉ chạy một câu SELECT hoặc WITH. Tệp hiện tại có tên bảng data. Dùng dấu nháy kép cho tên cột và nháy đơn cho văn bản. Use Explorer SQL chuyển bộ lọc thành SQL. Giới hạn trang xem trước không thay đổi câu lệnh SQL.",
+        "Code": "SELECT *\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "schema",
+        "En": "Inspect column names",
+        "Vi": "Kiểm tra tên cột",
+        "BodyEn": "This query displays column names and data types as rows. Use the exact names in double quotes in later examples. This reads the view metadata, not the source records.",
+        "BodyVi": "Câu lệnh hiển thị tên và kiểu dữ liệu của các cột theo từng dòng. Dùng đúng tên cột trong dấu nháy kép ở các ví dụ sau. Câu lệnh đọc thông tin cấu trúc của view, không đọc bản ghi nguồn.",
+        "Code": "SELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_schema = 'main' AND table_name = 'data'\nORDER BY ordinal_position;",
+        "Category": "start"
+      },
+      {
+        "Key": "columns",
+        "En": "Select columns",
+        "Vi": "Chọn cột",
+        "BodyEn": "Return only the selected columns. To exclude a column instead, use SELECT * EXCLUDE (\"column name\") FROM data. A narrower result can reduce reads and export size.",
+        "BodyVi": "Chỉ trả về các cột được chọn. Để loại một cột, dùng SELECT * EXCLUDE (\"tên cột\") FROM data. Giảm số cột có thể giảm lượng dữ liệu đọc và dung lượng xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\"\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "where",
+        "En": "Filter with WHERE",
+        "Vi": "Lọc bằng WHERE",
+        "BodyEn": "Replace 195294 with the value you want. CAST makes this example work for text or numeric item identifiers. Use AND / OR to combine conditions. For numeric comparisons, use the column’s numeric type directly when appropriate.",
+        "BodyVi": "Thay 195294 bằng giá trị muốn tìm. CAST giúp ví dụ hoạt động với mã dạng số hoặc văn bản. Dùng AND / OR để kết hợp điều kiện. Với so sánh số, nên dùng trực tiếp kiểu số của cột nếu phù hợp.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294';",
+        "Category": "filter"
+      },
+      {
+        "Key": "search",
+        "En": "Search text",
+        "Vi": "Tìm kiếm văn bản",
+        "BodyEn": "Replace 195 with the text to find. ILIKE ignores letter case; % matches any number of characters and _ matches one character. For a literal substring use contains(lower(CAST(column AS VARCHAR)), lower('text')).",
+        "BodyVi": "Thay 195 bằng nội dung cần tìm. ILIKE không phân biệt hoa thường; % đại diện cho chuỗi ký tự bất kỳ và _ đại diện cho một ký tự. Nếu muốn tìm chuỗi nguyên văn, dùng contains(lower(CAST(cột AS VARCHAR)), lower('text')).",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) ILIKE '%195%';",
+        "Category": "filter"
+      },
+      {
+        "Key": "sort",
+        "En": "Sort & top rows",
+        "Vi": "Sắp xếp và giới hạn",
+        "BodyEn": "DESC sorts descending; ASC sorts ascending. LIMIT 10 restricts the actual query result to 10 rows, including exports. Delete LIMIT to export all matching rows. Without ORDER BY, row order is not guaranteed.",
+        "BodyVi": "DESC sắp xếp giảm dần; ASC sắp xếp tăng dần. LIMIT 10 giới hạn kết quả thực sự còn 10 dòng, kể cả khi xuất. Xóa LIMIT để xuất tất cả dòng phù hợp. Không có ORDER BY thì thứ tự dòng không được đảm bảo.",
+        "Code": "SELECT *\nFROM data\nORDER BY \"from.[Item].[Item]\" DESC NULLS LAST\nLIMIT 10;",
+        "Category": "filter"
+      },
+      {
+        "Key": "count",
+        "En": "Count all rows",
+        "Vi": "Đếm tổng số dòng",
+        "BodyEn": "COUNT(*) counts records, including records with NULL values. Click Preview to see one row containing the total. Count matching on this aggregate query would count its result rows (one), not the original records.",
+        "BodyVi": "COUNT(*) đếm số dòng, kể cả dòng có giá trị NULL. Bấm Preview để xem một dòng chứa tổng số bản ghi. Count matching đối với câu tổng hợp này sẽ đếm số dòng kết quả (một), không phải số bản ghi nguồn.",
+        "Code": "SELECT COUNT(*) AS Total_Rows\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group",
+        "En": "Group & count items",
+        "Vi": "Nhóm và đếm theo mã",
+        "BodyEn": "Count records per item and sort by the most frequent items. COUNT(*) counts records, not product units. To calculate physical quantity use SUM on the actual numeric quantity column. Remove ORDER BY if sorting is unnecessary.",
+        "BodyVi": "Đếm số bản ghi theo từng mã và sắp xếp từ mã xuất hiện nhiều nhất. COUNT(*) đếm bản ghi, không phải số lượng hàng hóa. Để tính số lượng thực tế, dùng SUM trên cột số lượng kiểu số. Bỏ ORDER BY nếu không cần sắp xếp.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group2",
+        "En": "Group by multiple columns",
+        "Vi": "Nhóm theo nhiều cột",
+        "BodyEn": "Count records for each combination of item and location (or the selected example columns). Every non-aggregated selected column must appear in GROUP BY.",
+        "BodyVi": "Đếm bản ghi theo từng tổ hợp mã và địa điểm (hoặc các cột ví dụ được chọn). Mọi cột SELECT không dùng hàm tổng hợp phải xuất hiện trong GROUP BY.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "distinct",
+        "En": "Unique values",
+        "Vi": "Giá trị duy nhất",
+        "BodyEn": "DISTINCT lists unique values (including one NULL if present). To count unique non-NULL values, use COUNT(DISTINCT column) instead.",
+        "BodyVi": "DISTINCT liệt kê các giá trị duy nhất (gồm một NULL nếu có). Để đếm số giá trị duy nhất không NULL, dùng COUNT(DISTINCT cột).",
+        "Code": "SELECT DISTINCT \"from.[Item].[Item]\"\nFROM data\nORDER BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "unique_count",
+        "En": "Count unique values",
+        "Vi": "Đếm giá trị duy nhất",
+        "BodyEn": "COUNT(DISTINCT ...) counts unique non-NULL values. This may require more RAM or temporary storage than COUNT(*).",
+        "BodyVi": "COUNT(DISTINCT ...) đếm các giá trị khác nhau không NULL. Có thể cần nhiều RAM hoặc dung lượng tạm hơn COUNT(*).",
+        "Code": "SELECT COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing",
+        "En": "Missing values",
+        "Vi": "Giá trị thiếu (NULL)",
+        "BodyEn": "IS NULL finds missing values. Use IS NOT NULL for available values. Empty strings and zero are not NULL.",
+        "BodyVi": "IS NULL tìm giá trị thiếu. Dùng IS NOT NULL để tìm giá trị có dữ liệu. Chuỗi rỗng và số 0 không phải NULL.",
+        "Code": "SELECT COUNT(*) AS Missing_Rows\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "stats",
+        "En": "Sum, average, min & max",
+        "Vi": "Tổng, trung bình, min/max",
+        "BodyEn": "This example uses numeric column __PE_NUMERIC_FIELD__. Choose the actual measurement or quantity column before interpreting results. SUM, AVG, MIN and MAX ignore NULLs.",
+        "BodyVi": "Ví dụ dùng cột số __PE_NUMERIC_FIELD__. Chọn đúng cột đo lường hoặc số lượng trước khi diễn giải. SUM, AVG, MIN và MAX bỏ qua NULL.",
+        "Code": "SELECT SUM(\"__PE_NUMERIC_FIELD__\") AS Total,\n       AVG(\"__PE_NUMERIC_FIELD__\") AS Average,\n       MIN(\"__PE_NUMERIC_FIELD__\") AS Minimum,\n       MAX(\"__PE_NUMERIC_FIELD__\") AS Maximum\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "export",
+        "En": "Export SQL results",
+        "Vi": "Xuất kết quả SQL",
+        "BodyEn": "1. Run the desired query with Preview / F5 and inspect the output.\n2. Keep SQL editor selected (or Explorer if using filters).\n3. Do not change the query or filters unless you want a different export.\n4. Click Export CSV or Export Parquet in the main window.\n5. Choose a destination and confirm.\n6. Wait for Export complete; open the output folder if desired.\n\nExport reruns the current query and writes ALL its result rows, not just the preview. An explicit LIMIT still applies. CSV is useful for small Excel results (Excel worksheets support 1,048,576 rows including headers); Parquet is preferable for large typed data. Copy rows only copies displayed values. Choose a different path from your original file.",
+        "BodyVi": "1. Chạy câu lệnh bằng Preview / F5 và kiểm tra kết quả.\n2. Giữ tab SQL editor đang chọn (hoặc Explorer nếu dùng bộ lọc).\n3. Không sửa SQL/bộ lọc nếu muốn xuất đúng kết quả đó.\n4. Bấm Export CSV hoặc Export Parquet ở cửa sổ chính.\n5. Chọn nơi lưu và xác nhận.\n6. Chờ Export complete; có thể mở thư mục kết quả.\n\nXuất dữ liệu sẽ chạy lại câu lệnh hiện tại và ghi TẤT CẢ dòng kết quả, không chỉ trang xem trước. LIMIT trong SQL vẫn có hiệu lực. CSV phù hợp với kết quả nhỏ để mở Excel (tối đa 1.048.576 dòng mỗi trang tính, gồm tiêu đề); Parquet phù hợp cho dữ liệu lớn và giữ kiểu dữ liệu. Copy rows chỉ sao chép giá trị đang hiển thị. Chọn đường dẫn khác tệp nguồn.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "performance",
+        "En": "Large files & cancellation",
+        "Vi": "Tệp lớn và hủy truy vấn",
+        "BodyEn": "Settings controls DuckDB RAM target, worker threads, spill limit and temporary folder. Start with 2 GB RAM, 2–4 threads and a local SSD with adequate free space. The memory target is not a hard process limit. Page size controls displayed rows only. Exact counts, GROUP BY, sorting and exports may scan many records. Cancel interrupts an active operation; wait for cleanup before starting another. The progress bar may show an estimate or an indeterminate animation. For reproducible pagination, use ORDER BY with a unique tie-breaker where possible.",
+        "BodyVi": "Settings chỉnh mục tiêu RAM DuckDB, số luồng, giới hạn dung lượng tạm và thư mục tạm. Bắt đầu với RAM 2 GB, 2–4 luồng và SSD nội bộ còn đủ chỗ. Mục tiêu RAM không phải giới hạn cứng của tiến trình. Page size chỉ giới hạn số dòng hiển thị. Đếm chính xác, GROUP BY, sắp xếp và xuất có thể quét nhiều bản ghi. Cancel ngắt thao tác; chờ dọn dẹp trước khi chạy tiếp. Thanh tiến độ có thể hiển thị ước tính hoặc hoạt ảnh không xác định. Để phân trang ổn định, dùng ORDER BY kèm cột phân biệt duy nhất nếu có.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "errors",
+        "En": "Troubleshooting",
+        "Vi": "Xử lý lỗi",
+        "BodyEn": "Binder / column not found: verify exact column names and use double quotes. Conversion error: check column type and value, or use TRY_CAST to return NULL for invalid conversions. Out of memory: select fewer columns, reduce threads or use a suitable RAM target and spill disk. If the result table still shows old columns, click Preview / F5 in SQL editor and wait for completion. On error or cancellation, the old preview may remain; check the status before exporting.",
+        "BodyVi": "Binder / column not found: kiểm tra đúng tên cột và dùng dấu nháy kép. Conversion error: kiểm tra kiểu cột và giá trị hoặc dùng TRY_CAST để trả NULL nếu không chuyển đổi được. Out of memory: giảm số cột, giảm số luồng hoặc chỉnh RAM và ổ đĩa tạm phù hợp. Nếu bảng còn hiển thị cột cũ, bấm Preview / F5 trong SQL editor và chờ hoàn tất. Khi lỗi hoặc hủy, bảng xem trước cũ có thể còn hiển thị; kiểm tra trạng thái trước khi xuất.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "exclude",
+        "En": "Exclude a column",
+        "Vi": "Loại bỏ cột",
+        "BodyEn": "Exclude one column without listing the others. Requires at least two source columns; for a one-column file the example keeps that column.",
+        "BodyVi": "Loại một cột mà không cần liệt kê các cột còn lại. Cần ít nhất hai cột nguồn; nếu chỉ có một cột, ví dụ giữ nguyên cột đó.",
+        "Code": "SELECT * EXCLUDE (\"from.[Item].[Item]\")\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "and_or",
+        "En": "Combine AND / OR",
+        "Vi": "Kết hợp AND / OR",
+        "BodyEn": "Parentheses control which conditions are combined. Replace both item codes and location 001.",
+        "BodyVi": "Dấu ngoặc xác định nhóm điều kiện. Thay hai mã hàng và địa điểm 001 theo nhu cầu.",
+        "Code": "SELECT *\nFROM data\nWHERE (CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294'\n    OR CAST(\"from.[Item].[Item]\" AS VARCHAR) = '199570')\n  AND CAST(\"from.[Location].[Location]\" AS VARCHAR) = '001';",
+        "Category": "filter"
+      },
+      {
+        "Key": "in_list",
+        "En": "Filter a list of values",
+        "Vi": "Lọc danh sách giá trị",
+        "BodyEn": "IN is shorthand for multiple OR equality tests. Edit the quoted item codes.",
+        "BodyVi": "IN thay cho nhiều điều kiện OR bằng nhau. Sửa các mã trong dấu nháy đơn.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) IN ('195294', '199570', '409248');",
+        "Category": "filter"
+      },
+      {
+        "Key": "not_in",
+        "En": "Exclude a list",
+        "Vi": "Loại danh sách giá trị",
+        "BodyEn": "NOT IN excludes the listed codes. Add OR column IS NULL if missing codes should remain.",
+        "BodyVi": "NOT IN loại các mã trong danh sách. Thêm OR cột IS NULL nếu muốn giữ mã thiếu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) NOT IN ('195294', '199570')\n   OR \"from.[Item].[Item]\" IS NULL;",
+        "Category": "filter"
+      },
+      {
+        "Key": "numeric_range",
+        "En": "Numeric range / BETWEEN",
+        "Vi": "Khoảng giá trị số",
+        "BodyEn": "BETWEEN includes both endpoints. Check that the chosen numeric field is a real measurement or quantity, not an identifier. ",
+        "BodyVi": "BETWEEN bao gồm cả hai đầu mút. Kiểm tra cột số được chọn là số đo hoặc số lượng thực, không phải mã định danh. ",
+        "Code": "SELECT *\nFROM data\nWHERE TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE) BETWEEN 10 AND 100;",
+        "Category": "filter"
+      },
+      {
+        "Key": "prefix",
+        "En": "Starts / ends with",
+        "Vi": "Bắt đầu / kết thúc bằng",
+        "BodyEn": "Use LIKE with % for a prefix or suffix. Change the sample values.",
+        "BodyVi": "Dùng LIKE với % để tìm tiền tố hoặc hậu tố. Thay giá trị mẫu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '195%'\n   OR CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '%248';",
+        "Category": "filter"
+      },
+      {
+        "Key": "literal_search",
+        "En": "Literal substring search",
+        "Vi": "Tìm chuỗi nguyên văn",
+        "BodyEn": "contains treats % and _ as ordinary characters; lower makes matching case-insensitive.",
+        "BodyVi": "contains coi % và _ là ký tự thông thường; lower giúp tìm không phân biệt hoa thường.",
+        "Code": "SELECT *\nFROM data\nWHERE contains(lower(CAST(\"from.[Item].[Item]\" AS VARCHAR)), lower('195'));",
+        "Category": "filter"
+      },
+      {
+        "Key": "regex",
+        "En": "Pattern matching / regex",
+        "Vi": "Tìm theo mẫu regex",
+        "BodyEn": "Find codes consisting of exactly six digits; ^ and $ mark the string boundaries.",
+        "BodyVi": "Tìm mã gồm đúng sáu chữ số; ^ và $ đánh dấu đầu và cuối chuỗi.",
+        "Code": "SELECT *\nFROM data\nWHERE regexp_matches(CAST(\"from.[Item].[Item]\" AS VARCHAR), '^[0-9]{6}$');",
+        "Category": "filter"
+      },
+      {
+        "Key": "clean_text",
+        "En": "Normalize text",
+        "Vi": "Chuẩn hóa văn bản",
+        "BodyEn": "Trim spaces and convert to uppercase in a new output column. The source is unchanged.",
+        "BodyVi": "Bỏ khoảng trắng đầu/cuối và đổi thành chữ hoa trong cột kết quả mới. Không sửa tệp nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS Original_Value,\n       upper(trim(CAST(\"from.[Item].[Item]\" AS VARCHAR))) AS Clean_Value\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "having",
+        "En": "Filter grouped results / HAVING",
+        "Vi": "Lọc kết quả nhóm / HAVING",
+        "BodyEn": "Find codes occurring at least 100 times. WHERE filters source rows; HAVING filters aggregate groups.",
+        "BodyVi": "Tìm mã xuất hiện ít nhất 100 lần. WHERE lọc dòng nguồn; HAVING lọc nhóm đã tổng hợp.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nHAVING COUNT(*) >= 100\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "percent",
+        "En": "Share of all records (%)",
+        "Vi": "Tỷ trọng bản ghi (%)",
+        "BodyEn": "Calculate each item’s percentage of all records, including the NULL group if present.",
+        "BodyVi": "Tính tỷ lệ bản ghi của từng mã trên toàn bộ dữ liệu, gồm nhóm NULL nếu có.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count,\n       ROUND(100.0 * COUNT(*) / NULLIF(SUM(COUNT(*)) OVER (), 0), 2) AS Share_Pct\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "conditional",
+        "En": "Conditional counts",
+        "Vi": "Đếm theo điều kiện",
+        "BodyEn": "Count all rows, selected codes and other non-NULL codes. NULL codes are not included in Other_Count.",
+        "BodyVi": "Đếm tổng số dòng, mã được chọn và các mã khác không NULL. Other_Count không bao gồm NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294') AS Selected_Count,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) <> '195294') AS Other_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "stats_group",
+        "En": "Statistics by group",
+        "Vi": "Thống kê theo nhóm",
+        "BodyEn": "Check that the chosen numeric field is a real measurement or quantity, not an identifier. COUNT(value) counts valid non-NULL numeric values; STDDEV_SAMP needs at least two values.",
+        "BodyVi": "Kiểm tra cột số được chọn là số đo hoặc số lượng thực, không phải mã định danh. COUNT(value) đếm giá trị số không NULL; STDDEV_SAMP cần ít nhất hai giá trị.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Valid_Count,\n       SUM(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Total_Value, AVG(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Mean_Value,\n       STDDEV_SAMP(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Std_Dev\nFROM data\nGROUP BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "quantiles",
+        "En": "Median and percentiles",
+        "Vi": "Trung vị và phân vị",
+        "BodyEn": "Check that the chosen numeric field is a real measurement or quantity, not an identifier. Exact percentiles can be expensive for very large data.",
+        "BodyVi": "Kiểm tra cột số được chọn là số đo hoặc số lượng thực, không phải mã định danh. Phân vị chính xác có thể tốn tài nguyên với dữ liệu rất lớn.",
+        "Code": "SELECT median(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Median_Value,\n       quantile_cont(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE), 0.95) AS P95\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing_summary",
+        "En": "Missing-value summary",
+        "Vi": "Thống kê dữ liệu thiếu",
+        "BodyEn": "Compare total rows and non-NULL values. Empty strings are not NULL.",
+        "BodyVi": "So sánh tổng dòng và số giá trị không NULL. Chuỗi rỗng khác NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(\"from.[Item].[Item]\") AS Non_Null,\n       COUNT(*) - COUNT(\"from.[Item].[Item]\") AS Missing_Count\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "blank_values",
+        "En": "Find NULL or blank text",
+        "Vi": "Tìm NULL hoặc chuỗi rỗng",
+        "BodyEn": "Find NULL, empty strings and values made only of spaces.",
+        "BodyVi": "Tìm NULL, chuỗi rỗng hoặc giá trị chỉ gồm khoảng trắng.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL OR trim(CAST(\"from.[Item].[Item]\" AS VARCHAR)) = '';",
+        "Category": "quality"
+      },
+      {
+        "Key": "invalid_numbers",
+        "En": "Find invalid numeric values",
+        "Vi": "Tìm giá trị số không hợp lệ",
+        "BodyEn": "TRY_CAST returns NULL if conversion fails. This finds non-NULL values that cannot become numbers. Only useful for a field expected to contain numbers.",
+        "BodyVi": "TRY_CAST trả NULL khi không chuyển được kiểu. Tìm giá trị không NULL nhưng không chuyển thành số được. Chỉ dùng cho cột dự kiến chứa số.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NOT NULL\n  AND TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE) IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "duplicate_keys",
+        "En": "Repeated item/location keys",
+        "Vi": "Tìm tổ hợp mã/địa điểm lặp",
+        "BodyEn": "Repeated keys do not prove duplicate records; there may be legitimate multiple transactions.",
+        "BodyVi": "Tổ hợp lặp không chứng minh bản ghi trùng; có thể là nhiều giao dịch hợp lệ.",
+        "Code": "SELECT \"from.[Item].[Item]\", \"from.[Location].[Location]\", COUNT(*) AS Occurrences\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nHAVING COUNT(*) > 1\nORDER BY Occurrences DESC;",
+        "Category": "quality"
+      },
+      {
+        "Key": "distinct_rows",
+        "En": "Remove exact duplicate rows",
+        "Vi": "Loại dòng trùng hoàn toàn",
+        "BodyEn": "DISTINCT removes identical output rows. It can be expensive; verify that repeated records are not meaningful before exporting.",
+        "BodyVi": "DISTINCT loại các dòng kết quả giống hệt nhau. Có thể tốn tài nguyên; kiểm tra bản ghi lặp không mang ý nghĩa nghiệp vụ trước khi xuất.",
+        "Code": "SELECT DISTINCT *\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "date_parse",
+        "En": "Convert text into dates",
+        "Vi": "Chuyển văn bản thành ngày",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. The format %d-%b-%y handles 15-Feb-27. Change the format if necessary.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Định dạng %d-%b-%y đọc 15-Feb-27. Thay định dạng nếu cần.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS Parsed_Date\nFROM data\nLIMIT 100;",
+        "Category": "date"
+      },
+      {
+        "Key": "date_range",
+        "En": "Filter a date range",
+        "Vi": "Lọc khoảng thời gian",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. The end boundary is exclusive: this example covers February 2027.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Mốc kết thúc không bao gồm: ví dụ lọc tháng 2/2027.",
+        "Code": "WITH parsed AS (\n    SELECT *, CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS guide_date FROM data\n)\nSELECT * EXCLUDE (guide_date) FROM parsed\nWHERE guide_date >= DATE '2027-02-01'\n  AND guide_date < DATE '2027-03-01';",
+        "Category": "date"
+      },
+      {
+        "Key": "by_month",
+        "En": "Monthly record counts",
+        "Vi": "Đếm bản ghi theo tháng",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS guide_date FROM data\n)\nSELECT date_trunc('month', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "by_week",
+        "En": "Weekly record counts",
+        "Vi": "Đếm bản ghi theo tuần",
+        "BodyEn": "No date/week field detected. The example uses a constant date so it can run; replace the literal with CAST(\"your date column\" AS VARCHAR) before analyzing real dates. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Không nhận diện được cột ngày/tuần. Ví dụ dùng ngày cố định để chạy được; thay chuỗi ngày bằng CAST(\"tên cột ngày\" AS VARCHAR) trước khi phân tích thực tế. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT CAST(try_strptime('15-Feb-27', '%d-%b-%y') AS DATE) AS guide_date FROM data\n)\nSELECT date_trunc('week', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "item_locations",
+        "En": "Distinct locations per item",
+        "Vi": "Số địa điểm khác nhau theo mã",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. COUNT(DISTINCT) excludes NULL locations.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. COUNT(DISTINCT) không đếm địa điểm NULL.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(DISTINCT \"from.[Location].[Location]\") AS Location_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Location_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "demand_counts",
+        "En": "Count by demand type",
+        "Vi": "Đếm theo loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Counts records, not demand units.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm bản ghi, không phải số lượng nhu cầu.",
+        "Code": "SELECT \"to.[Demand Type].[Demand Type]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"to.[Demand Type].[Demand Type]\"\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_flow",
+        "En": "From item → to item",
+        "Vi": "Luồng mã nguồn → mã đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Group by the source/destination pair. This is a frequency summary, not a quantity flow.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Nhóm theo cặp mã nguồn/đích. Đây là tần suất bản ghi, không phải lượng hàng.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS From_Item, \"to.[Item].[Item]\" AS To_Item,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "location_flow",
+        "En": "From location → to location",
+        "Vi": "Luồng địa điểm nguồn → đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count source-to-destination location pairs.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm theo từng cặp địa điểm nguồn và đích.",
+        "Code": "SELECT \"from.[Location].[Location]\" AS From_Location, \"to.[Location].[Location]\" AS To_Location,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_demand",
+        "En": "Item and demand type",
+        "Vi": "Mã hàng và loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count forecast and order records separately. Edit the demand labels to match your data.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm riêng bản ghi dự báo và đơn hàng. Sửa nhãn nhu cầu đúng với dữ liệu.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_FCST') AS Forecast_Records,\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_ORDER') AS Order_Records\nFROM data GROUP BY \"from.[Item].[Item]\";",
+        "Category": "business"
+      },
+      {
+        "Key": "item_top",
+        "En": "Top 10 items by record count",
+        "Vi": "10 mã có nhiều bản ghi nhất",
+        "BodyEn": "Returns only 10 groups. LIMIT applies to export too.",
+        "BodyVi": "Chỉ trả 10 nhóm. LIMIT cũng áp dụng khi xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC, \"from.[Item].[Item]\"\nLIMIT 10;",
+        "Category": "business"
+      },
+      {
+        "Key": "case_when",
+        "En": "Create categories / CASE WHEN",
+        "Vi": "Tạo nhóm bằng CASE WHEN",
+        "BodyEn": "Create a derived label; the original data is not modified.",
+        "BodyVi": "Tạo nhãn phân loại trong kết quả; không sửa dữ liệu nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\", CASE\n    WHEN \"from.[Item].[Item]\" IS NULL THEN 'Missing'\n    WHEN CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294' THEN 'Selected'\n    ELSE 'Other' END AS Item_Group\nFROM data;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cte",
+        "En": "Multi-step query / WITH",
+        "Vi": "Truy vấn nhiều bước / WITH",
+        "BodyEn": "Use a CTE to calculate counts, then filter the aggregated results. Run as one statement.",
+        "BodyVi": "Dùng CTE để tính số dòng rồi lọc kết quả tổng hợp. Chạy toàn bộ dưới dạng một câu lệnh.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\n    FROM data GROUP BY \"from.[Item].[Item]\"\n)\nSELECT * FROM counts\nWHERE Record_Count >= 100\nORDER BY Record_Count DESC;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "rank_top",
+        "En": "Top 3 items per location",
+        "Vi": "Top 3 mã theo mỗi địa điểm",
+        "BodyEn": "First aggregate, then rank within each location. ROW_NUMBER resolves ties using item value. Window functions over large results can be memory-intensive.",
+        "BodyVi": "Tổng hợp trước rồi xếp hạng trong từng địa điểm. ROW_NUMBER phân biệt trường hợp bằng nhau theo mã hàng. Hàm cửa sổ trên dữ liệu lớn có thể tốn RAM.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Location].[Location]\" AS Location_Key, \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1, 2\n), ranked AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY Location_Key\n        ORDER BY Record_Count DESC, Item_Key) AS Rank_No\n    FROM counts\n)\nSELECT * FROM ranked WHERE Rank_No <= 3\nORDER BY Location_Key, Rank_No;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cumulative",
+        "En": "Cumulative record share / Pareto",
+        "Vi": "Tỷ trọng tích lũy / Pareto",
+        "BodyEn": "Aggregate item counts before computing cumulative percentage. Ties are ordered by item.",
+        "BodyVi": "Tổng hợp theo mã trước khi tính phần trăm tích lũy. Trường hợp bằng nhau được sắp theo mã.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1\n)\nSELECT *, ROUND(100.0 * SUM(Record_Count) OVER (\n    ORDER BY Record_Count DESC, Item_Key ROWS UNBOUNDED PRECEDING\n) / NULLIF(SUM(Record_Count) OVER (), 0), 2) AS Cumulative_Pct\nFROM counts ORDER BY Record_Count DESC, Item_Key;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "compare_file",
+        "En": "Compare two Parquet files (template)",
+        "Vi": "So sánh hai tệp Parquet (mẫu)",
+        "BodyEn": "Replace C:/work/other.parquet with an existing file before running. Both files need the indicated column for this comparison. UNION ALL preserves all counts. The UI still opens one primary file.",
+        "BodyVi": "Thay C:/work/other.parquet bằng tệp có thật trước khi chạy. Hai tệp cần có cột được chỉ định. UNION ALL giữ toàn bộ số đếm. Giao diện vẫn mở một tệp chính.",
+        "Code": "SELECT 'Current' AS Dataset, COUNT(*) AS Record_Count,\n       COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Items FROM data\nUNION ALL\nSELECT 'Other', COUNT(*), COUNT(DISTINCT \"from.[Item].[Item]\")\nFROM read_parquet('C:/work/other.parquet');",
+        "Category": "advanced"
+      },
+      {
+        "Key": "join_lookup",
+        "En": "Join with a lookup table",
+        "Vi": "Ghép bảng tra cứu / JOIN",
+        "BodyEn": "The VALUES table is a small example mapping. Replace codes and labels as needed. LEFT JOIN keeps unmatched source rows; lookup codes should be unique to avoid multiplying rows.",
+        "BodyVi": "Bảng VALUES là ví dụ ánh xạ nhỏ. Thay mã và nhãn tùy nhu cầu. LEFT JOIN giữ dòng nguồn không khớp; mã tra cứu nên duy nhất để không nhân số dòng.",
+        "Code": "WITH lookup(code, label) AS (\n    VALUES ('195294', 'Group A'), ('199570', 'Group B')\n)\nSELECT d.*, l.label AS Lookup_Label\nFROM data AS d LEFT JOIN lookup AS l\nON CAST(d.\"from.[Item].[Item]\" AS VARCHAR) = l.code;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "convert_start",
+        "En": "Convert CSV to Parquet",
+        "Vi": "Chuyển CSV sang Parquet",
+        "BodyEn": "Open Converter, click Add CSV / ZIP, select a file, choose the output folder and click Start conversion. The converted file is verified automatically. Enable Open last Parquet in Explorer to inspect it after the batch. Existing outputs are given a numbered filename instead of overwritten.",
+        "BodyVi": "Mở Converter, bấm Add CSV / ZIP, chọn tệp, chọn thư mục đầu ra và bấm Start conversion. Tệp Parquet được tự động kiểm tra. Bật Open last Parquet in Explorer để xem tệp cuối sau khi hoàn thành. Nếu tên đã tồn tại, chương trình thêm số thay vì ghi đè.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_zip",
+        "En": "ZIP and batch conversion",
+        "Vi": "Chuyển đổi ZIP và hàng loạt",
+        "BodyEn": "Select multiple CSV or ZIP files. When a ZIP contains several CSV entries, select the entries to process. Each CSV is converted separately, in sequence. ZIP extraction uses the temporary folder configured in Settings. The original ZIP and CSV files are never automatically deleted.",
+        "BodyVi": "Chọn nhiều tệp CSV hoặc ZIP. Nếu ZIP chứa nhiều CSV, chọn các tệp cần xử lý. Mỗi CSV được chuyển đổi riêng theo thứ tự. ZIP được giải nén vào thư mục tạm trong Settings. Tệp ZIP và CSV gốc không bao giờ bị tự động xóa.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_types",
+        "En": "Preserve identifiers and data types",
+        "Vi": "Giữ nguyên mã và kiểu dữ liệu",
+        "BodyEn": "Auto detects types, which may turn 001 into 1. Select All text to preserve leading zeros, or Overrides and enter exact names, one column=TYPE per line, e.g. from.[Location].[Location]=VARCHAR. Full-file sampling may improve inference but takes longer. Header defaults to Yes; change it if the file has no header. Default CSV encoding is UTF-8.",
+        "BodyVi": "Auto tự xác định kiểu, có thể đổi 001 thành 1. Chọn All text để giữ số 0 đầu, hoặc Overrides và nhập tên cột chính xác theo dạng cột=KIỂU, mỗi dòng một cột, ví dụ from.[Location].[Location]=VARCHAR. Full-file sampling có thể cải thiện nhận dạng kiểu nhưng mất thêm thời gian. Header mặc định Yes; đổi nếu tệp không có tiêu đề. Mã hóa CSV mặc định UTF-8.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_progress",
+        "En": "Progress, waiting and cancellation",
+        "Vi": "Tiến độ, chờ và hủy",
+        "BodyEn": "Progress is for the current phase. The percentage can remain unchanged while DuckDB is working. The elapsed timer and Still working message continue updating; an animated bar means the exact percentage is unavailable. At 100% of a phase the program may still verify and clean up. Cancel stops after a safe boundary; completed files stay. Do not close the application during cleanup.",
+        "BodyVi": "Phần trăm là tiến độ của giai đoạn hiện tại. DuckDB có thể vẫn xử lý dù phần trăm đứng yên. Đồng hồ thời gian và thông báo Still working vẫn cập nhật; thanh chạy động nghĩa là chưa biết phần trăm chính xác. Khi một giai đoạn đạt 100%, chương trình vẫn có thể kiểm tra và dọn tệp tạm. Cancel hủy tại điểm an toàn; các tệp đã hoàn thành được giữ nguyên. Không đóng ứng dụng khi đang dọn dẹp.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_log",
+        "En": "History log and disk space",
+        "Vi": "Nhật ký và dung lượng đĩa",
+        "BodyEn": "Open history log in Converter to view ConversionHistory.log under %LOCALAPPDATA%\\ParquetExplorer. The persistent log includes input/output paths, stages, heartbeats, settings, rows, errors and cleanup. A ZIP may require disk space for its full extracted CSV plus output and DuckDB spill files. The Settings spill limit does not include extracted CSV files. Reduce threads or RAM target if Windows is under memory pressure.",
+        "BodyVi": "Bấm Open history log trong Converter để xem ConversionHistory.log tại %LOCALAPPDATA%\\ParquetExplorer. Nhật ký lưu đường dẫn đầu vào/ra, giai đoạn, heartbeat, cài đặt, số dòng, lỗi và dọn dẹp. ZIP có thể cần đủ dung lượng cho toàn bộ CSV giải nén, Parquet và tệp tạm DuckDB. Giới hạn spill trong Settings không bao gồm CSV giải nén. Giảm số luồng hoặc RAM target nếu Windows thiếu bộ nhớ.",
+        "Code": null,
+        "Category": "convert"
+      }
+    ],
+    "11": [
+      {
+        "Key": "start",
+        "En": "Getting started",
+        "Vi": "Bắt đầu",
+        "BodyEn": "1. Click Open Parquet and choose a .parquet file.\n2. Wait for the initial preview. The header shows the total rows, columns and file size.\n3. Use Explorer for visual filters or SQL editor for custom analysis.\n4. Preview / F5 runs the active tab.\n\nOnly a limited page is displayed; the entire file is not loaded into the table. This guide can stay open while you work.",
+        "BodyVi": "1. Bấm Open Parquet và chọn tệp .parquet.\n2. Chờ xem trước dữ liệu. Phần đầu cửa sổ hiển thị tổng số dòng, số cột và dung lượng tệp.\n3. Dùng Explorer để lọc trực quan hoặc SQL editor để phân tích bằng SQL.\n4. Bấm Preview / F5 để chạy tab đang chọn.\n\nBảng chỉ hiển thị một trang kết quả, không tải toàn bộ dữ liệu vào giao diện. Bạn có thể giữ cửa sổ hướng dẫn mở khi làm việc.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "explorer",
+        "En": "Visual filters & search",
+        "Vi": "Lọc và tìm kiếm",
+        "BodyEn": "In Explorer, select output columns with Ctrl/Shift or All / None / Invert. Select a filter column, operator and value, then click Add. Add more conditions and choose AND (all) or OR (any). Update edits the selected filter; Remove and Clear filters delete conditions. Search is case-insensitive text matching; choose a specific column or All selected columns. Choose Sort and direction, then Preview. Click Count matching for the exact filtered row count. Filters may use columns excluded from output.",
+        "BodyVi": "Trong Explorer, chọn cột bằng Ctrl/Shift hoặc All / None / Invert. Chọn cột lọc, toán tử và giá trị, sau đó bấm Add. Thêm điều kiện và chọn AND (tất cả) hoặc OR (ít nhất một). Update sửa điều kiện đang chọn; Remove và Clear filters xóa điều kiện. Search tìm văn bản không phân biệt hoa thường; chọn một cột hoặc All selected columns. Chọn Sort và chiều sắp xếp rồi bấm Preview. Count matching đếm chính xác số dòng sau lọc. Có thể lọc theo cột không được chọn hiển thị.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "run",
+        "En": "Run SQL / F5",
+        "Vi": "Chạy SQL / F5",
+        "BodyEn": "1. Open a Parquet file.\n2. Click SQL editor in the main window.\n3. Copy SQL below, select the old query (Ctrl+A) inside the editor and paste (Ctrl+V).\n4. Click Preview / F5 in the main window.\n5. Read the result table below the editor.\n\nUse one SELECT or WITH query at a time. The current file is called data. Use double quotes around column names, single quotes around text. Use Explorer SQL converts visual filters into SQL. A preview page limit does not change the query itself.",
+        "BodyVi": "1. Mở tệp Parquet.\n2. Chọn SQL editor trong cửa sổ chính.\n3. Bấm Sao chép SQL bên dưới, chọn câu lệnh cũ (Ctrl+A) trong trình soạn thảo và dán (Ctrl+V).\n4. Bấm Preview / F5 trong cửa sổ chính.\n5. Xem bảng kết quả bên dưới.\n\nMỗi lần chỉ chạy một câu SELECT hoặc WITH. Tệp hiện tại có tên bảng data. Dùng dấu nháy kép cho tên cột và nháy đơn cho văn bản. Use Explorer SQL chuyển bộ lọc thành SQL. Giới hạn trang xem trước không thay đổi câu lệnh SQL.",
+        "Code": "SELECT *\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "schema",
+        "En": "Inspect column names",
+        "Vi": "Kiểm tra tên cột",
+        "BodyEn": "This query displays column names and data types as rows. Use the exact names in double quotes in later examples. This reads the view metadata, not the source records.",
+        "BodyVi": "Câu lệnh hiển thị tên và kiểu dữ liệu của các cột theo từng dòng. Dùng đúng tên cột trong dấu nháy kép ở các ví dụ sau. Câu lệnh đọc thông tin cấu trúc của view, không đọc bản ghi nguồn.",
+        "Code": "SELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_schema = 'main' AND table_name = 'data'\nORDER BY ordinal_position;",
+        "Category": "start"
+      },
+      {
+        "Key": "columns",
+        "En": "Select columns",
+        "Vi": "Chọn cột",
+        "BodyEn": "Return only the selected columns. To exclude a column instead, use SELECT * EXCLUDE (\"column name\") FROM data. A narrower result can reduce reads and export size.",
+        "BodyVi": "Chỉ trả về các cột được chọn. Để loại một cột, dùng SELECT * EXCLUDE (\"tên cột\") FROM data. Giảm số cột có thể giảm lượng dữ liệu đọc và dung lượng xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\"\nFROM data;",
+        "Category": "start"
+      },
+      {
+        "Key": "where",
+        "En": "Filter with WHERE",
+        "Vi": "Lọc bằng WHERE",
+        "BodyEn": "Replace 195294 with the value you want. CAST makes this example work for text or numeric item identifiers. Use AND / OR to combine conditions. For numeric comparisons, use the column’s numeric type directly when appropriate.",
+        "BodyVi": "Thay 195294 bằng giá trị muốn tìm. CAST giúp ví dụ hoạt động với mã dạng số hoặc văn bản. Dùng AND / OR để kết hợp điều kiện. Với so sánh số, nên dùng trực tiếp kiểu số của cột nếu phù hợp.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294';",
+        "Category": "filter"
+      },
+      {
+        "Key": "search",
+        "En": "Search text",
+        "Vi": "Tìm kiếm văn bản",
+        "BodyEn": "Replace 195 with the text to find. ILIKE ignores letter case; % matches any number of characters and _ matches one character. For a literal substring use contains(lower(CAST(column AS VARCHAR)), lower('text')).",
+        "BodyVi": "Thay 195 bằng nội dung cần tìm. ILIKE không phân biệt hoa thường; % đại diện cho chuỗi ký tự bất kỳ và _ đại diện cho một ký tự. Nếu muốn tìm chuỗi nguyên văn, dùng contains(lower(CAST(cột AS VARCHAR)), lower('text')).",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) ILIKE '%195%';",
+        "Category": "filter"
+      },
+      {
+        "Key": "sort",
+        "En": "Sort & top rows",
+        "Vi": "Sắp xếp và giới hạn",
+        "BodyEn": "DESC sorts descending; ASC sorts ascending. LIMIT 10 restricts the actual query result to 10 rows, including exports. Delete LIMIT to export all matching rows. Without ORDER BY, row order is not guaranteed.",
+        "BodyVi": "DESC sắp xếp giảm dần; ASC sắp xếp tăng dần. LIMIT 10 giới hạn kết quả thực sự còn 10 dòng, kể cả khi xuất. Xóa LIMIT để xuất tất cả dòng phù hợp. Không có ORDER BY thì thứ tự dòng không được đảm bảo.",
+        "Code": "SELECT *\nFROM data\nORDER BY \"from.[Item].[Item]\" DESC NULLS LAST\nLIMIT 10;",
+        "Category": "filter"
+      },
+      {
+        "Key": "count",
+        "En": "Count all rows",
+        "Vi": "Đếm tổng số dòng",
+        "BodyEn": "COUNT(*) counts records, including records with NULL values. Click Preview to see one row containing the total. Count matching on this aggregate query would count its result rows (one), not the original records.",
+        "BodyVi": "COUNT(*) đếm số dòng, kể cả dòng có giá trị NULL. Bấm Preview để xem một dòng chứa tổng số bản ghi. Count matching đối với câu tổng hợp này sẽ đếm số dòng kết quả (một), không phải số bản ghi nguồn.",
+        "Code": "SELECT COUNT(*) AS Total_Rows\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group",
+        "En": "Group & count items",
+        "Vi": "Nhóm và đếm theo mã",
+        "BodyEn": "Count records per item and sort by the most frequent items. COUNT(*) counts records, not product units. To calculate physical quantity use SUM on the actual numeric quantity column. Remove ORDER BY if sorting is unnecessary.",
+        "BodyVi": "Đếm số bản ghi theo từng mã và sắp xếp từ mã xuất hiện nhiều nhất. COUNT(*) đếm bản ghi, không phải số lượng hàng hóa. Để tính số lượng thực tế, dùng SUM trên cột số lượng kiểu số. Bỏ ORDER BY nếu không cần sắp xếp.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "group2",
+        "En": "Group by multiple columns",
+        "Vi": "Nhóm theo nhiều cột",
+        "BodyEn": "Count records for each combination of item and location (or the selected example columns). Every non-aggregated selected column must appear in GROUP BY.",
+        "BodyVi": "Đếm bản ghi theo từng tổ hợp mã và địa điểm (hoặc các cột ví dụ được chọn). Mọi cột SELECT không dùng hàm tổng hợp phải xuất hiện trong GROUP BY.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       \"from.[Location].[Location]\",\n       COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "distinct",
+        "En": "Unique values",
+        "Vi": "Giá trị duy nhất",
+        "BodyEn": "DISTINCT lists unique values (including one NULL if present). To count unique non-NULL values, use COUNT(DISTINCT column) instead.",
+        "BodyVi": "DISTINCT liệt kê các giá trị duy nhất (gồm một NULL nếu có). Để đếm số giá trị duy nhất không NULL, dùng COUNT(DISTINCT cột).",
+        "Code": "SELECT DISTINCT \"from.[Item].[Item]\"\nFROM data\nORDER BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "unique_count",
+        "En": "Count unique values",
+        "Vi": "Đếm giá trị duy nhất",
+        "BodyEn": "COUNT(DISTINCT ...) counts unique non-NULL values. This may require more RAM or temporary storage than COUNT(*).",
+        "BodyVi": "COUNT(DISTINCT ...) đếm các giá trị khác nhau không NULL. Có thể cần nhiều RAM hoặc dung lượng tạm hơn COUNT(*).",
+        "Code": "SELECT COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing",
+        "En": "Missing values",
+        "Vi": "Giá trị thiếu (NULL)",
+        "BodyEn": "IS NULL finds missing values. Use IS NOT NULL for available values. Empty strings and zero are not NULL.",
+        "BodyVi": "IS NULL tìm giá trị thiếu. Dùng IS NOT NULL để tìm giá trị có dữ liệu. Chuỗi rỗng và số 0 không phải NULL.",
+        "Code": "SELECT COUNT(*) AS Missing_Rows\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "stats",
+        "En": "Sum, average, min & max",
+        "Vi": "Tổng, trung bình, min/max",
+        "BodyEn": "This example uses numeric column __PE_NUMERIC_FIELD__. Choose the actual measurement or quantity column before interpreting results. SUM, AVG, MIN and MAX ignore NULLs.",
+        "BodyVi": "Ví dụ dùng cột số __PE_NUMERIC_FIELD__. Chọn đúng cột đo lường hoặc số lượng trước khi diễn giải. SUM, AVG, MIN và MAX bỏ qua NULL.",
+        "Code": "SELECT SUM(\"__PE_NUMERIC_FIELD__\") AS Total,\n       AVG(\"__PE_NUMERIC_FIELD__\") AS Average,\n       MIN(\"__PE_NUMERIC_FIELD__\") AS Minimum,\n       MAX(\"__PE_NUMERIC_FIELD__\") AS Maximum\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "export",
+        "En": "Export SQL results",
+        "Vi": "Xuất kết quả SQL",
+        "BodyEn": "1. Run the desired query with Preview / F5 and inspect the output.\n2. Keep SQL editor selected (or Explorer if using filters).\n3. Do not change the query or filters unless you want a different export.\n4. Click Export CSV or Export Parquet in the main window.\n5. Choose a destination and confirm.\n6. Wait for Export complete; open the output folder if desired.\n\nExport reruns the current query and writes ALL its result rows, not just the preview. An explicit LIMIT still applies. CSV is useful for small Excel results (Excel worksheets support 1,048,576 rows including headers); Parquet is preferable for large typed data. Copy rows only copies displayed values. Choose a different path from your original file.",
+        "BodyVi": "1. Chạy câu lệnh bằng Preview / F5 và kiểm tra kết quả.\n2. Giữ tab SQL editor đang chọn (hoặc Explorer nếu dùng bộ lọc).\n3. Không sửa SQL/bộ lọc nếu muốn xuất đúng kết quả đó.\n4. Bấm Export CSV hoặc Export Parquet ở cửa sổ chính.\n5. Chọn nơi lưu và xác nhận.\n6. Chờ Export complete; có thể mở thư mục kết quả.\n\nXuất dữ liệu sẽ chạy lại câu lệnh hiện tại và ghi TẤT CẢ dòng kết quả, không chỉ trang xem trước. LIMIT trong SQL vẫn có hiệu lực. CSV phù hợp với kết quả nhỏ để mở Excel (tối đa 1.048.576 dòng mỗi trang tính, gồm tiêu đề); Parquet phù hợp cho dữ liệu lớn và giữ kiểu dữ liệu. Copy rows chỉ sao chép giá trị đang hiển thị. Chọn đường dẫn khác tệp nguồn.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "performance",
+        "En": "Large files & cancellation",
+        "Vi": "Tệp lớn và hủy truy vấn",
+        "BodyEn": "Settings controls DuckDB RAM target, worker threads, spill limit and temporary folder. Start with 2 GB RAM, 2–4 threads and a local SSD with adequate free space. The memory target is not a hard process limit. Page size controls displayed rows only. Exact counts, GROUP BY, sorting and exports may scan many records. Cancel interrupts an active operation; wait for cleanup before starting another. The progress bar may show an estimate or an indeterminate animation. For reproducible pagination, use ORDER BY with a unique tie-breaker where possible.",
+        "BodyVi": "Settings chỉnh mục tiêu RAM DuckDB, số luồng, giới hạn dung lượng tạm và thư mục tạm. Bắt đầu với RAM 2 GB, 2–4 luồng và SSD nội bộ còn đủ chỗ. Mục tiêu RAM không phải giới hạn cứng của tiến trình. Page size chỉ giới hạn số dòng hiển thị. Đếm chính xác, GROUP BY, sắp xếp và xuất có thể quét nhiều bản ghi. Cancel ngắt thao tác; chờ dọn dẹp trước khi chạy tiếp. Thanh tiến độ có thể hiển thị ước tính hoặc hoạt ảnh không xác định. Để phân trang ổn định, dùng ORDER BY kèm cột phân biệt duy nhất nếu có.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "errors",
+        "En": "Troubleshooting",
+        "Vi": "Xử lý lỗi",
+        "BodyEn": "Binder / column not found: verify exact column names and use double quotes. Conversion error: check column type and value, or use TRY_CAST to return NULL for invalid conversions. Out of memory: select fewer columns, reduce threads or use a suitable RAM target and spill disk. If the result table still shows old columns, click Preview / F5 in SQL editor and wait for completion. On error or cancellation, the old preview may remain; check the status before exporting.",
+        "BodyVi": "Binder / column not found: kiểm tra đúng tên cột và dùng dấu nháy kép. Conversion error: kiểm tra kiểu cột và giá trị hoặc dùng TRY_CAST để trả NULL nếu không chuyển đổi được. Out of memory: giảm số cột, giảm số luồng hoặc chỉnh RAM và ổ đĩa tạm phù hợp. Nếu bảng còn hiển thị cột cũ, bấm Preview / F5 trong SQL editor và chờ hoàn tất. Khi lỗi hoặc hủy, bảng xem trước cũ có thể còn hiển thị; kiểm tra trạng thái trước khi xuất.",
+        "Code": null,
+        "Category": "start"
+      },
+      {
+        "Key": "exclude",
+        "En": "Exclude a column",
+        "Vi": "Loại bỏ cột",
+        "BodyEn": "Exclude one column without listing the others. Requires at least two source columns; for a one-column file the example keeps that column.",
+        "BodyVi": "Loại một cột mà không cần liệt kê các cột còn lại. Cần ít nhất hai cột nguồn; nếu chỉ có một cột, ví dụ giữ nguyên cột đó.",
+        "Code": "SELECT * EXCLUDE (\"from.[Item].[Item]\")\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "and_or",
+        "En": "Combine AND / OR",
+        "Vi": "Kết hợp AND / OR",
+        "BodyEn": "Parentheses control which conditions are combined. Replace both item codes and location 001.",
+        "BodyVi": "Dấu ngoặc xác định nhóm điều kiện. Thay hai mã hàng và địa điểm 001 theo nhu cầu.",
+        "Code": "SELECT *\nFROM data\nWHERE (CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294'\n    OR CAST(\"from.[Item].[Item]\" AS VARCHAR) = '199570')\n  AND CAST(\"from.[Location].[Location]\" AS VARCHAR) = '001';",
+        "Category": "filter"
+      },
+      {
+        "Key": "in_list",
+        "En": "Filter a list of values",
+        "Vi": "Lọc danh sách giá trị",
+        "BodyEn": "IN is shorthand for multiple OR equality tests. Edit the quoted item codes.",
+        "BodyVi": "IN thay cho nhiều điều kiện OR bằng nhau. Sửa các mã trong dấu nháy đơn.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) IN ('195294', '199570', '409248');",
+        "Category": "filter"
+      },
+      {
+        "Key": "not_in",
+        "En": "Exclude a list",
+        "Vi": "Loại danh sách giá trị",
+        "BodyEn": "NOT IN excludes the listed codes. Add OR column IS NULL if missing codes should remain.",
+        "BodyVi": "NOT IN loại các mã trong danh sách. Thêm OR cột IS NULL nếu muốn giữ mã thiếu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) NOT IN ('195294', '199570')\n   OR \"from.[Item].[Item]\" IS NULL;",
+        "Category": "filter"
+      },
+      {
+        "Key": "numeric_range",
+        "En": "Numeric range / BETWEEN",
+        "Vi": "Khoảng giá trị số",
+        "BodyEn": "BETWEEN includes both endpoints. Check that the chosen numeric field is a real measurement or quantity, not an identifier. ",
+        "BodyVi": "BETWEEN bao gồm cả hai đầu mút. Kiểm tra cột số được chọn là số đo hoặc số lượng thực, không phải mã định danh. ",
+        "Code": "SELECT *\nFROM data\nWHERE TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE) BETWEEN 10 AND 100;",
+        "Category": "filter"
+      },
+      {
+        "Key": "prefix",
+        "En": "Starts / ends with",
+        "Vi": "Bắt đầu / kết thúc bằng",
+        "BodyEn": "Use LIKE with % for a prefix or suffix. Change the sample values.",
+        "BodyVi": "Dùng LIKE với % để tìm tiền tố hoặc hậu tố. Thay giá trị mẫu.",
+        "Code": "SELECT *\nFROM data\nWHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '195%'\n   OR CAST(\"from.[Item].[Item]\" AS VARCHAR) LIKE '%248';",
+        "Category": "filter"
+      },
+      {
+        "Key": "literal_search",
+        "En": "Literal substring search",
+        "Vi": "Tìm chuỗi nguyên văn",
+        "BodyEn": "contains treats % and _ as ordinary characters; lower makes matching case-insensitive.",
+        "BodyVi": "contains coi % và _ là ký tự thông thường; lower giúp tìm không phân biệt hoa thường.",
+        "Code": "SELECT *\nFROM data\nWHERE contains(lower(CAST(\"from.[Item].[Item]\" AS VARCHAR)), lower('195'));",
+        "Category": "filter"
+      },
+      {
+        "Key": "regex",
+        "En": "Pattern matching / regex",
+        "Vi": "Tìm theo mẫu regex",
+        "BodyEn": "Find codes consisting of exactly six digits; ^ and $ mark the string boundaries.",
+        "BodyVi": "Tìm mã gồm đúng sáu chữ số; ^ và $ đánh dấu đầu và cuối chuỗi.",
+        "Code": "SELECT *\nFROM data\nWHERE regexp_matches(CAST(\"from.[Item].[Item]\" AS VARCHAR), '^[0-9]{6}$');",
+        "Category": "filter"
+      },
+      {
+        "Key": "clean_text",
+        "En": "Normalize text",
+        "Vi": "Chuẩn hóa văn bản",
+        "BodyEn": "Trim spaces and convert to uppercase in a new output column. The source is unchanged.",
+        "BodyVi": "Bỏ khoảng trắng đầu/cuối và đổi thành chữ hoa trong cột kết quả mới. Không sửa tệp nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS Original_Value,\n       upper(trim(CAST(\"from.[Item].[Item]\" AS VARCHAR))) AS Clean_Value\nFROM data;",
+        "Category": "filter"
+      },
+      {
+        "Key": "having",
+        "En": "Filter grouped results / HAVING",
+        "Vi": "Lọc kết quả nhóm / HAVING",
+        "BodyEn": "Find codes occurring at least 100 times. WHERE filters source rows; HAVING filters aggregate groups.",
+        "BodyVi": "Tìm mã xuất hiện ít nhất 100 lần. WHERE lọc dòng nguồn; HAVING lọc nhóm đã tổng hợp.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nHAVING COUNT(*) >= 100\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "percent",
+        "En": "Share of all records (%)",
+        "Vi": "Tỷ trọng bản ghi (%)",
+        "BodyEn": "Calculate each item’s percentage of all records, including the NULL group if present.",
+        "BodyVi": "Tính tỷ lệ bản ghi của từng mã trên toàn bộ dữ liệu, gồm nhóm NULL nếu có.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count,\n       ROUND(100.0 * COUNT(*) / NULLIF(SUM(COUNT(*)) OVER (), 0), 2) AS Share_Pct\nFROM data\nGROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "conditional",
+        "En": "Conditional counts",
+        "Vi": "Đếm theo điều kiện",
+        "BodyEn": "Count all rows, selected codes and other non-NULL codes. NULL codes are not included in Other_Count.",
+        "BodyVi": "Đếm tổng số dòng, mã được chọn và các mã khác không NULL. Other_Count không bao gồm NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294') AS Selected_Count,\n       COUNT(*) FILTER (WHERE CAST(\"from.[Item].[Item]\" AS VARCHAR) <> '195294') AS Other_Count\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "stats_group",
+        "En": "Statistics by group",
+        "Vi": "Thống kê theo nhóm",
+        "BodyEn": "Check that the chosen numeric field is a real measurement or quantity, not an identifier. COUNT(value) counts valid non-NULL numeric values; STDDEV_SAMP needs at least two values.",
+        "BodyVi": "Kiểm tra cột số được chọn là số đo hoặc số lượng thực, không phải mã định danh. COUNT(value) đếm giá trị số không NULL; STDDEV_SAMP cần ít nhất hai giá trị.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Valid_Count,\n       SUM(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Total_Value, AVG(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Mean_Value,\n       STDDEV_SAMP(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Std_Dev\nFROM data\nGROUP BY \"from.[Item].[Item]\";",
+        "Category": "analysis"
+      },
+      {
+        "Key": "quantiles",
+        "En": "Median and percentiles",
+        "Vi": "Trung vị và phân vị",
+        "BodyEn": "Check that the chosen numeric field is a real measurement or quantity, not an identifier. Exact percentiles can be expensive for very large data.",
+        "BodyVi": "Kiểm tra cột số được chọn là số đo hoặc số lượng thực, không phải mã định danh. Phân vị chính xác có thể tốn tài nguyên với dữ liệu rất lớn.",
+        "Code": "SELECT median(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE)) AS Median_Value,\n       quantile_cont(TRY_CAST(\"__PE_NUMERIC_FIELD__\" AS DOUBLE), 0.95) AS P95\nFROM data;",
+        "Category": "analysis"
+      },
+      {
+        "Key": "missing_summary",
+        "En": "Missing-value summary",
+        "Vi": "Thống kê dữ liệu thiếu",
+        "BodyEn": "Compare total rows and non-NULL values. Empty strings are not NULL.",
+        "BodyVi": "So sánh tổng dòng và số giá trị không NULL. Chuỗi rỗng khác NULL.",
+        "Code": "SELECT COUNT(*) AS Total_Rows,\n       COUNT(\"from.[Item].[Item]\") AS Non_Null,\n       COUNT(*) - COUNT(\"from.[Item].[Item]\") AS Missing_Count\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "blank_values",
+        "En": "Find NULL or blank text",
+        "Vi": "Tìm NULL hoặc chuỗi rỗng",
+        "BodyEn": "Find NULL, empty strings and values made only of spaces.",
+        "BodyVi": "Tìm NULL, chuỗi rỗng hoặc giá trị chỉ gồm khoảng trắng.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NULL OR trim(CAST(\"from.[Item].[Item]\" AS VARCHAR)) = '';",
+        "Category": "quality"
+      },
+      {
+        "Key": "invalid_numbers",
+        "En": "Find invalid numeric values",
+        "Vi": "Tìm giá trị số không hợp lệ",
+        "BodyEn": "TRY_CAST returns NULL if conversion fails. This finds non-NULL values that cannot become numbers. Only useful for a field expected to contain numbers.",
+        "BodyVi": "TRY_CAST trả NULL khi không chuyển được kiểu. Tìm giá trị không NULL nhưng không chuyển thành số được. Chỉ dùng cho cột dự kiến chứa số.",
+        "Code": "SELECT *\nFROM data\nWHERE \"from.[Item].[Item]\" IS NOT NULL\n  AND TRY_CAST(\"from.[Item].[Item]\" AS DOUBLE) IS NULL;",
+        "Category": "quality"
+      },
+      {
+        "Key": "duplicate_keys",
+        "En": "Repeated item/location keys",
+        "Vi": "Tìm tổ hợp mã/địa điểm lặp",
+        "BodyEn": "Repeated keys do not prove duplicate records; there may be legitimate multiple transactions.",
+        "BodyVi": "Tổ hợp lặp không chứng minh bản ghi trùng; có thể là nhiều giao dịch hợp lệ.",
+        "Code": "SELECT \"from.[Item].[Item]\", \"from.[Location].[Location]\", COUNT(*) AS Occurrences\nFROM data\nGROUP BY \"from.[Item].[Item]\", \"from.[Location].[Location]\"\nHAVING COUNT(*) > 1\nORDER BY Occurrences DESC;",
+        "Category": "quality"
+      },
+      {
+        "Key": "distinct_rows",
+        "En": "Remove exact duplicate rows",
+        "Vi": "Loại dòng trùng hoàn toàn",
+        "BodyEn": "DISTINCT removes identical output rows. It can be expensive; verify that repeated records are not meaningful before exporting.",
+        "BodyVi": "DISTINCT loại các dòng kết quả giống hệt nhau. Có thể tốn tài nguyên; kiểm tra bản ghi lặp không mang ý nghĩa nghiệp vụ trước khi xuất.",
+        "Code": "SELECT DISTINCT *\nFROM data;",
+        "Category": "quality"
+      },
+      {
+        "Key": "date_parse",
+        "En": "Convert text into dates",
+        "Vi": "Chuyển văn bản thành ngày",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. The format %d-%b-%y handles 15-Feb-27. Change the format if necessary.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Định dạng %d-%b-%y đọc 15-Feb-27. Thay định dạng nếu cần.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS Parsed_Date\nFROM data\nLIMIT 100;",
+        "Category": "date"
+      },
+      {
+        "Key": "date_range",
+        "En": "Filter a date range",
+        "Vi": "Lọc khoảng thời gian",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. The end boundary is exclusive: this example covers February 2027.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Mốc kết thúc không bao gồm: ví dụ lọc tháng 2/2027.",
+        "Code": "WITH parsed AS (\n    SELECT *, COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS guide_date FROM data\n)\nSELECT * EXCLUDE (guide_date) FROM parsed\nWHERE guide_date >= DATE '2027-02-01'\n  AND guide_date < DATE '2027-03-01';",
+        "Category": "date"
+      },
+      {
+        "Key": "by_month",
+        "En": "Monthly record counts",
+        "Vi": "Đếm bản ghi theo tháng",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS guide_date FROM data\n)\nSELECT date_trunc('month', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "by_week",
+        "En": "Weekly record counts",
+        "Vi": "Đếm bản ghi theo tuần",
+        "BodyEn": "Uses the detected date/week field; invalid values become NULL. Counts source records per period, excluding unparseable dates.",
+        "BodyVi": "Dùng cột ngày/tuần đã nhận diện; giá trị không hợp lệ thành NULL. Đếm bản ghi theo kỳ, bỏ ngày không đọc được.",
+        "Code": "WITH parsed AS (\n    SELECT COALESCE(TRY_CAST(CAST(\"from.[Time].[Week]\" AS VARCHAR) AS DATE),\n         CAST(try_strptime(CAST(\"from.[Time].[Week]\" AS VARCHAR), '%d-%b-%y') AS DATE)) AS guide_date FROM data\n)\nSELECT date_trunc('week', guide_date) AS Period,\n       COUNT(*) AS Record_Count\nFROM parsed WHERE guide_date IS NOT NULL\nGROUP BY Period ORDER BY Period;",
+        "Category": "date"
+      },
+      {
+        "Key": "item_locations",
+        "En": "Distinct locations per item",
+        "Vi": "Số địa điểm khác nhau theo mã",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. COUNT(DISTINCT) excludes NULL locations.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. COUNT(DISTINCT) không đếm địa điểm NULL.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(DISTINCT \"from.[Location].[Location]\") AS Location_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Location_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "demand_counts",
+        "En": "Count by demand type",
+        "Vi": "Đếm theo loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Counts records, not demand units.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm bản ghi, không phải số lượng nhu cầu.",
+        "Code": "SELECT \"to.[Demand Type].[Demand Type]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"to.[Demand Type].[Demand Type]\"\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_flow",
+        "En": "From item → to item",
+        "Vi": "Luồng mã nguồn → mã đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Group by the source/destination pair. This is a frequency summary, not a quantity flow.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Nhóm theo cặp mã nguồn/đích. Đây là tần suất bản ghi, không phải lượng hàng.",
+        "Code": "SELECT \"from.[Item].[Item]\" AS From_Item, \"to.[Item].[Item]\" AS To_Item,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "location_flow",
+        "En": "From location → to location",
+        "Vi": "Luồng địa điểm nguồn → đích",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count source-to-destination location pairs.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm theo từng cặp địa điểm nguồn và đích.",
+        "Code": "SELECT \"from.[Location].[Location]\" AS From_Location, \"to.[Location].[Location]\" AS To_Location,\n       COUNT(*) AS Record_Count\nFROM data GROUP BY 1, 2\nORDER BY Record_Count DESC;",
+        "Category": "business"
+      },
+      {
+        "Key": "item_demand",
+        "En": "Item and demand type",
+        "Vi": "Mã hàng và loại nhu cầu",
+        "BodyEn": "Uses the corresponding OutflowPegging fields if present; otherwise uses example columns. Verify the selected fields before interpreting the result. Count forecast and order records separately. Edit the demand labels to match your data.",
+        "BodyVi": "Dùng các cột OutflowPegging tương ứng nếu có; nếu không sẽ dùng cột mẫu. Kiểm tra đúng cột trước khi diễn giải kết quả. Đếm riêng bản ghi dự báo và đơn hàng. Sửa nhãn nhu cầu đúng với dữ liệu.",
+        "Code": "SELECT \"from.[Item].[Item]\",\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_FCST') AS Forecast_Records,\n       COUNT(*) FILTER (WHERE CAST(\"to.[Demand Type].[Demand Type]\" AS VARCHAR) = 'COM_ORDER') AS Order_Records\nFROM data GROUP BY \"from.[Item].[Item]\";",
+        "Category": "business"
+      },
+      {
+        "Key": "item_top",
+        "En": "Top 10 items by record count",
+        "Vi": "10 mã có nhiều bản ghi nhất",
+        "BodyEn": "Returns only 10 groups. LIMIT applies to export too.",
+        "BodyVi": "Chỉ trả 10 nhóm. LIMIT cũng áp dụng khi xuất.",
+        "Code": "SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\nFROM data GROUP BY \"from.[Item].[Item]\"\nORDER BY Record_Count DESC, \"from.[Item].[Item]\"\nLIMIT 10;",
+        "Category": "business"
+      },
+      {
+        "Key": "case_when",
+        "En": "Create categories / CASE WHEN",
+        "Vi": "Tạo nhóm bằng CASE WHEN",
+        "BodyEn": "Create a derived label; the original data is not modified.",
+        "BodyVi": "Tạo nhãn phân loại trong kết quả; không sửa dữ liệu nguồn.",
+        "Code": "SELECT \"from.[Item].[Item]\", CASE\n    WHEN \"from.[Item].[Item]\" IS NULL THEN 'Missing'\n    WHEN CAST(\"from.[Item].[Item]\" AS VARCHAR) = '195294' THEN 'Selected'\n    ELSE 'Other' END AS Item_Group\nFROM data;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cte",
+        "En": "Multi-step query / WITH",
+        "Vi": "Truy vấn nhiều bước / WITH",
+        "BodyEn": "Use a CTE to calculate counts, then filter the aggregated results. Run as one statement.",
+        "BodyVi": "Dùng CTE để tính số dòng rồi lọc kết quả tổng hợp. Chạy toàn bộ dưới dạng một câu lệnh.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\", COUNT(*) AS Record_Count\n    FROM data GROUP BY \"from.[Item].[Item]\"\n)\nSELECT * FROM counts\nWHERE Record_Count >= 100\nORDER BY Record_Count DESC;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "rank_top",
+        "En": "Top 3 items per location",
+        "Vi": "Top 3 mã theo mỗi địa điểm",
+        "BodyEn": "First aggregate, then rank within each location. ROW_NUMBER resolves ties using item value. Window functions over large results can be memory-intensive.",
+        "BodyVi": "Tổng hợp trước rồi xếp hạng trong từng địa điểm. ROW_NUMBER phân biệt trường hợp bằng nhau theo mã hàng. Hàm cửa sổ trên dữ liệu lớn có thể tốn RAM.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Location].[Location]\" AS Location_Key, \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1, 2\n), ranked AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY Location_Key\n        ORDER BY Record_Count DESC, Item_Key) AS Rank_No\n    FROM counts\n)\nSELECT * FROM ranked WHERE Rank_No <= 3\nORDER BY Location_Key, Rank_No;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "cumulative",
+        "En": "Cumulative record share / Pareto",
+        "Vi": "Tỷ trọng tích lũy / Pareto",
+        "BodyEn": "Aggregate item counts before computing cumulative percentage. Ties are ordered by item.",
+        "BodyVi": "Tổng hợp theo mã trước khi tính phần trăm tích lũy. Trường hợp bằng nhau được sắp theo mã.",
+        "Code": "WITH counts AS (\n    SELECT \"from.[Item].[Item]\" AS Item_Key, COUNT(*) AS Record_Count\n    FROM data GROUP BY 1\n)\nSELECT *, ROUND(100.0 * SUM(Record_Count) OVER (\n    ORDER BY Record_Count DESC, Item_Key ROWS UNBOUNDED PRECEDING\n) / NULLIF(SUM(Record_Count) OVER (), 0), 2) AS Cumulative_Pct\nFROM counts ORDER BY Record_Count DESC, Item_Key;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "compare_file",
+        "En": "Compare two Parquet files (template)",
+        "Vi": "So sánh hai tệp Parquet (mẫu)",
+        "BodyEn": "Replace C:/work/other.parquet with an existing file before running. Both files need the indicated column for this comparison. UNION ALL preserves all counts. The UI still opens one primary file.",
+        "BodyVi": "Thay C:/work/other.parquet bằng tệp có thật trước khi chạy. Hai tệp cần có cột được chỉ định. UNION ALL giữ toàn bộ số đếm. Giao diện vẫn mở một tệp chính.",
+        "Code": "SELECT 'Current' AS Dataset, COUNT(*) AS Record_Count,\n       COUNT(DISTINCT \"from.[Item].[Item]\") AS Unique_Items FROM data\nUNION ALL\nSELECT 'Other', COUNT(*), COUNT(DISTINCT \"from.[Item].[Item]\")\nFROM read_parquet('C:/work/other.parquet');",
+        "Category": "advanced"
+      },
+      {
+        "Key": "join_lookup",
+        "En": "Join with a lookup table",
+        "Vi": "Ghép bảng tra cứu / JOIN",
+        "BodyEn": "The VALUES table is a small example mapping. Replace codes and labels as needed. LEFT JOIN keeps unmatched source rows; lookup codes should be unique to avoid multiplying rows.",
+        "BodyVi": "Bảng VALUES là ví dụ ánh xạ nhỏ. Thay mã và nhãn tùy nhu cầu. LEFT JOIN giữ dòng nguồn không khớp; mã tra cứu nên duy nhất để không nhân số dòng.",
+        "Code": "WITH lookup(code, label) AS (\n    VALUES ('195294', 'Group A'), ('199570', 'Group B')\n)\nSELECT d.*, l.label AS Lookup_Label\nFROM data AS d LEFT JOIN lookup AS l\nON CAST(d.\"from.[Item].[Item]\" AS VARCHAR) = l.code;",
+        "Category": "advanced"
+      },
+      {
+        "Key": "convert_start",
+        "En": "Convert CSV to Parquet",
+        "Vi": "Chuyển CSV sang Parquet",
+        "BodyEn": "Open Converter, click Add CSV / ZIP, select a file, choose the output folder and click Start conversion. The converted file is verified automatically. Enable Open last Parquet in Explorer to inspect it after the batch. Existing outputs are given a numbered filename instead of overwritten.",
+        "BodyVi": "Mở Converter, bấm Add CSV / ZIP, chọn tệp, chọn thư mục đầu ra và bấm Start conversion. Tệp Parquet được tự động kiểm tra. Bật Open last Parquet in Explorer để xem tệp cuối sau khi hoàn thành. Nếu tên đã tồn tại, chương trình thêm số thay vì ghi đè.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_zip",
+        "En": "ZIP and batch conversion",
+        "Vi": "Chuyển đổi ZIP và hàng loạt",
+        "BodyEn": "Select multiple CSV or ZIP files. When a ZIP contains several CSV entries, select the entries to process. Each CSV is converted separately, in sequence. ZIP extraction uses the temporary folder configured in Settings. The original ZIP and CSV files are never automatically deleted.",
+        "BodyVi": "Chọn nhiều tệp CSV hoặc ZIP. Nếu ZIP chứa nhiều CSV, chọn các tệp cần xử lý. Mỗi CSV được chuyển đổi riêng theo thứ tự. ZIP được giải nén vào thư mục tạm trong Settings. Tệp ZIP và CSV gốc không bao giờ bị tự động xóa.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_types",
+        "En": "Preserve identifiers and data types",
+        "Vi": "Giữ nguyên mã và kiểu dữ liệu",
+        "BodyEn": "Auto detects types, which may turn 001 into 1. Select All text to preserve leading zeros, or Overrides and enter exact names, one column=TYPE per line, e.g. from.[Location].[Location]=VARCHAR. Full-file sampling may improve inference but takes longer. Header defaults to Yes; change it if the file has no header. Default CSV encoding is UTF-8.",
+        "BodyVi": "Auto tự xác định kiểu, có thể đổi 001 thành 1. Chọn All text để giữ số 0 đầu, hoặc Overrides và nhập tên cột chính xác theo dạng cột=KIỂU, mỗi dòng một cột, ví dụ from.[Location].[Location]=VARCHAR. Full-file sampling có thể cải thiện nhận dạng kiểu nhưng mất thêm thời gian. Header mặc định Yes; đổi nếu tệp không có tiêu đề. Mã hóa CSV mặc định UTF-8.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_progress",
+        "En": "Progress, waiting and cancellation",
+        "Vi": "Tiến độ, chờ và hủy",
+        "BodyEn": "Progress is for the current phase. The percentage can remain unchanged while DuckDB is working. The elapsed timer and Still working message continue updating; an animated bar means the exact percentage is unavailable. At 100% of a phase the program may still verify and clean up. Cancel stops after a safe boundary; completed files stay. Do not close the application during cleanup.",
+        "BodyVi": "Phần trăm là tiến độ của giai đoạn hiện tại. DuckDB có thể vẫn xử lý dù phần trăm đứng yên. Đồng hồ thời gian và thông báo Still working vẫn cập nhật; thanh chạy động nghĩa là chưa biết phần trăm chính xác. Khi một giai đoạn đạt 100%, chương trình vẫn có thể kiểm tra và dọn tệp tạm. Cancel hủy tại điểm an toàn; các tệp đã hoàn thành được giữ nguyên. Không đóng ứng dụng khi đang dọn dẹp.",
+        "Code": null,
+        "Category": "convert"
+      },
+      {
+        "Key": "convert_log",
+        "En": "History log and disk space",
+        "Vi": "Nhật ký và dung lượng đĩa",
+        "BodyEn": "Open history log in Converter to view ConversionHistory.log under %LOCALAPPDATA%\\ParquetExplorer. The persistent log includes input/output paths, stages, heartbeats, settings, rows, errors and cleanup. A ZIP may require disk space for its full extracted CSV plus output and DuckDB spill files. The Settings spill limit does not include extracted CSV files. Reduce threads or RAM target if Windows is under memory pressure.",
+        "BodyVi": "Bấm Open history log trong Converter để xem ConversionHistory.log tại %LOCALAPPDATA%\\ParquetExplorer. Nhật ký lưu đường dẫn đầu vào/ra, giai đoạn, heartbeat, cài đặt, số dòng, lỗi và dọn dẹp. ZIP có thể cần đủ dung lượng cho toàn bộ CSV giải nén, Parquet và tệp tạm DuckDB. Giới hạn spill trong Settings không bao gồm CSV giải nén. Giảm số luồng hoặc RAM target nếu Windows thiếu bộ nhớ.",
+        "Code": null,
+        "Category": "convert"
+      }
+    ]
+  }
+}

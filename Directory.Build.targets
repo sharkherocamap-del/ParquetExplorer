@@ -1,0 +1,10 @@
+<Project>
+  <!-- Only the native x64 engine is used, via the C ABI. No managed DuckDB wrapper is loaded. -->
+  <Target Name="CopyNativeDuckDB" AfterTargets="Build">
+    <PropertyGroup>
+      <DuckDBNative>$(PkgDuckDB_NET_Bindings_Full)\runtimes\win-x64\native\duckdb.dll</DuckDBNative>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(DuckDBNative)')" Text="DuckDB x64 native library not found at $(DuckDBNative). Restore NuGet packages and verify the package layout." />
+    <Copy SourceFiles="$(DuckDBNative)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

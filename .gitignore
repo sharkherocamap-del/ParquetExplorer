@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+dist/
+*.user
+*.parquet
+*.csv
+*.duckdb
+*.duckdb.wal
+*.log
